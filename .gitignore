@@ -1,4 +1,3 @@
 __pycache__/
 *.py[cod]
-TFIM/*/cache/replay/
-TFIM/report/
+/Report

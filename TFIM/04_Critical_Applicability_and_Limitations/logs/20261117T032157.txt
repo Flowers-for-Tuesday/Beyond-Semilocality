@@ -1,1 +1,0 @@
-Building uniform kernel 32 1 730
