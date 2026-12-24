@@ -1,3 +1,7 @@
+/*
+!/.gitignore
+!/README.md
+!/Numerical Experiments/
+
 __pycache__/
 *.py[cod]
-/Report
