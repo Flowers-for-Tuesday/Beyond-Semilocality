@@ -6,7 +6,7 @@ bibliography: ../../tex/v2.0/references.bib
 
 <a id="sec-nrc"></a>
 
-In Eq. [(9)](03-IIA-Spin-models-and-static-response.md#eq-expansion), the LDA gives the correct energy and first derivative at the uniform state but assigns the same stiffness $K(0;r)$ to all wave vectors. To recover the stiffness at each wave vector, we need only supplement the second-order energy with the term
+As we saw in Eq. [(9)](03-IIA-Spin-models-and-static-response.md#eq-expansion), the LDA gives the correct energy and first derivative at the uniform state but assigns the same stiffness $K(0;r)$ to all wave vectors. To recover the stiffness at each wave vector, we need only supplement the second-order energy with the term
 
 <a id="eq-correction"></a>
 
@@ -15,8 +15,6 @@ G^{(2)}[\boldsymbol{\eta};r]=\frac{1}{2L}\sum_{q\ne0}
 \Delta K(q;r)|\eta_q|^2
 \tag{19}
 $$
-
-In Eq. [(15)](04-IIB-Critical-constraints-on-finite-range-functionals.md#eq-delta), $\Delta K(q;r)$ excludes the uniform stiffness already accounted for by the LDA. The static response of the uniform chain uniquely determines this correction, which requires no additional fitting parameters.
 
 To extend Eq. [(19)](#eq-correction) to general nonuniform density profiles, we introduce a smooth density map $u_i=h(\rho_i)$ and choose a reference density $r_*[\boldsymbol{\rho}]$ that varies smoothly with the trial density. For each uniform density $r$ considered, we require $r_*[r\mathbf{1}]=r$ and $h'(r)\ne0$. Let $u_q$ denote the Fourier components of $u_i$. We can then write the nonlocal response correction (NRC) functional as
 
@@ -33,7 +31,7 @@ F_{\mathrm{NRC}}[\boldsymbol{\rho}]
 \tag{20}
 $$
 
-where $\mathcal R$ is a smooth correction whose energy expansion starts at third order. In a uniform state, all Fourier components $u_q$ at nonzero wave vectors vanish. Both the nonlocal correction and its first variation therefore vanish, leaving the uniform energy and equation of state unchanged.
+where $\mathcal R$ is any smooth correction whose energy expansion starts at third order. In a uniform state, all Fourier components $u_q$ at nonzero wave vectors vanish, and the functional reduces to the LDA.
 
 Let $\rho_i=r+\eta_i$. For $q\ne0$, we have $u_q=h'(r)\eta_q+O(\|\boldsymbol{\eta}\|^2)$, so that in $|u_q|^2$ the factor $[h'(r)]^2$ cancels the corresponding factor in the denominator of Eq. [(20)](#eq-nrc-general). As long as the nonlocal correction kernel $W(q;r)=\Delta K(q;r)/[h'(r)]^2$ is continuous in $r$, changes in the reference density do not affect the second-order energy. We thus obtain
 
@@ -45,9 +43,9 @@ K_{\mathrm{NRC}}(q;r)
 \tag{21}
 $$
 
-This relation holds for all $q$, including zero. Given the exact equation of state and static response of the uniform chain, NRC therefore restores the exact linear response at every wave vector.
+This relation holds for all $q$, including zero. Thus, an NRC functional constructed from the exact equation of state and static response function of the uniform chain gives the exact first-order density change induced by any weak field modulation.
 
-The linear response leaves some freedom in the choice of $h$ and $r_*$. We choose both quantities according to the symmetries of each model and set $\mathcal R=0$.
+Requiring the functional to reproduce the exact static response function leaves some freedom in the choice of $h$ and $r_*$. We choose both quantities according to the symmetries of each model and set $\mathcal R=0$.
 
 In the TFIM, reversing the sign of $\rho_i$ independently at any site leaves the internal energy functional unchanged [@mao_testing_2021]. We therefore use the squared density $u_i=\rho_i^2$ and the root-mean-square density $r_*=(L^{-1}\sum_i\rho_i^2)^{1/2}$. For $r_*>0$, the corrected functional is
 

@@ -46,9 +46,7 @@ $$
 其中 $Z|a\rangle=e^{2\pi ia/3}|a\rangle$，$X|a\rangle=|(a+1)\bmod 3\rangle$，$a=0,1,2$。
 与外场耦合的算符为 $O_i=(X_i+X_i^\dagger)/2$，对应密度 $\langle X_i+X_i^\dagger\rangle/2$ 的取值范围为 $[-1/2,1]$。
 
-在热力学极限下，随着均匀正横场 $g$ 增大，两种自旋链都在 $g_c=1$ 处发生从有序相到顺磁相的连续量子相变 [@pfeuty1970; @wu1982; @vongehlen1986]。横向密度不是相变的序参量，但其临界涨落反映了能量密度的涨落。这使我们能够比较同一物理量在两个普适类中的响应。
-
-我们将基态能量分为体系的内部能量和外场耦合能。对 $E_0$ 作 Legendre–Fenchel 变换，可将这一关系写为 [@lieb1983]
+在热力学极限下，随着横场 $g$ 增大，两种自旋链都在 $g_c=1$ 处发生从有序相到顺磁相的连续量子相变 [@pfeuty1970; @wu1982; @vongehlen1986]。我们将基态能量分为体系的内部能量和外场耦合能。对 $E_0$ 作 Legendre–Fenchel 变换，可将这一关系写为 [@lieb1983]
 
 <a id="eq-legendre"></a>
 
@@ -93,11 +91,11 @@ $$
 
 只要已知均匀链每格点的精确内部能量 $f_{\mathrm{hom}}(r)$，LDA 就能给出任意均匀场下的正确能量和密度。然而，式 [(7)](#eq-lda) 中每个格点的密度仅由该处的外场决定。
 
-格点 $j$ 处的场强变化对格点 $i$ 处密度的影响由静态响应函数 $\chi_{ij}=\partial\rho_i/\partial g_j$ 描述。另一方面，将式 [(5)](#eq-euler) 两边对密度求导，得到内部能量泛函的 Hessian 矩阵 $K_{ij}=\partial^2 F/\partial\rho_i\partial\rho_j$。在均匀态附近，$\delta\boldsymbol{\rho}=\chi\delta\boldsymbol{g}$，$\delta\boldsymbol{g}=K\delta\boldsymbol{\rho}$。
+静态响应矩阵的元素 $\chi_{ij}=\partial\rho_i/\partial g_j$ 描述格点 $j$ 处的场强变化对格点 $i$ 处密度的影响。反过来，将式 [(5)](#eq-euler) 两边对 $\rho_j$ 求导，得到 $\partial g_i/\partial\rho_j=\partial^2 F/\partial\rho_i\partial\rho_j$。这些二阶导数组成刚度矩阵 $K$，其元素记为 $K_{ij}$。在均匀态附近，$\delta\boldsymbol{\rho}=\chi\delta\boldsymbol{g}$，$\delta\boldsymbol{g}=K\delta\boldsymbol{\rho}$。
 
-由于平移对称性，静态响应矩阵和 Hessian 矩阵的元素都只依赖格点间距。作傅里叶变换后，两个矩阵均为对角矩阵，可以对每个波矢分别求逆。取 $\eta_q=\sum_j e^{-iqj}\eta_j$，其中 $q=2\pi n/L$，逆变换带有因子 $1/L$。当静态响应矩阵可逆时，有
+由于平移对称性，矩阵 $\chi$ 和 $K$ 的元素都只依赖格点间距。作傅里叶变换后，两个矩阵均为对角矩阵，可以对每个波矢分别求逆。取 $\eta_q=\sum_j e^{-iqj}\eta_j$，其中 $q=2\pi n/L$。记 $\chi(q;g)$ 为波矢 $q$ 下的静态响应函数。当 $\chi$ 可逆时，有
 
-<a id="eq-hessian"></a>
+<a id="eq-stiffness-response"></a>
 
 $$
 K(q;r)=\frac{1}{\chi(q;g(r))},\qquad
@@ -118,7 +116,7 @@ F[r\mathbf{1}+\boldsymbol{\eta}]={}&L\,f_{\mathrm{hom}}(r)+g(r)\sum_i\eta_i\\
 \tag{9}
 $$
 
-对于空间平均值为零的密度波，一阶项消失。振幅相同时，$K(q;r)$ 越大，激发该密度波所需的能量就越多，链对相应波长外场的响应也就越弱。下文将 $K(q;r)$ 称为密度波的刚度，简称刚度。零波矢对应的刚度称为均匀刚度。
+对于空间平均值为零的密度波，一阶项消失。要激发振幅相同的密度波，$K(q;r)$ 越大，所需的能量就越多。反过来，若固定弱外场的调制振幅，$K(q;r)$ 越大，诱导密度波的振幅就越小。下文将 $K(q;r)$ 称为密度波的刚度，简称刚度。零波矢对应的刚度 $K(0;r)$ 称为均匀刚度。
 
-LDA 对所有波矢均取相同的刚度 $K(0;r)$。要检验这一近似，只需计算均匀链在各个波矢下的静态响应 [@kubo1957]。对 TFIM，我们利用 Jordan–Wigner 和 Bogoliubov 变换求得双准粒子激发的贡献 [@pfeuty1970]。对 Potts 链，我们在零电荷、电荷共轭为偶的扇区内作精确对角化（ED），再在相应的动量扇区求解投影方程。两种模型在均匀场下的基态能量和静态响应的计算见[补充材料第 A 节](12-Supplemental-Material.md#sec-a)。
+LDA 对所有波矢均取相同的刚度 $K(0;r)$。要检验这一近似，只需计算均匀链的静态响应函数 $\chi(q;g)$ [@kubo1957]。对 TFIM，我们利用 Jordan–Wigner 和 Bogoliubov 变换求得双准粒子激发的贡献 [@pfeuty1970]。对 Potts 链，我们在零电荷、电荷共轭为偶的扇区内作精确对角化（ED），再在相应的动量扇区求解投影方程。两种模型的基态能量和 $\chi(q;g)$ 的计算方法见[补充材料第 A 节](12-Supplemental-Material.md#sec-a)。
 

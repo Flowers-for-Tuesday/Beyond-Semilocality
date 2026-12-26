@@ -6,7 +6,7 @@ bibliography: ../../tex/v2.0/references.bib
 
 <a id="sec-nrc"></a>
 
-式 [(9)](03-IIA-Spin-models-and-static-response.md#eq-expansion) 中，LDA 给出了正确的均匀态能量和一阶导数，但对所有波矢均取相同的刚度 $K(0;r)$。要恢复各个波矢下的刚度，只需在二阶能量中补入
+我们已经知道式 [(9)](03-IIA-Spin-models-and-static-response.md#eq-expansion) 中，LDA 给出了正确的均匀态能量和一阶导数，但对所有波矢均取相同的刚度 $K(0;r)$。要恢复各个波矢下的刚度，只需在二阶能量中补入
 
 <a id="eq-correction"></a>
 
@@ -15,8 +15,6 @@ G^{(2)}[\boldsymbol{\eta};r]=\frac{1}{2L}\sum_{q\ne0}
 \Delta K(q;r)|\eta_q|^2
 \tag{19}
 $$
-
-式 [(15)](04-IIB-Critical-constraints-on-finite-range-functionals.md#eq-delta) 中的 $\Delta K(q;r)$ 已扣除 LDA 包含的均匀刚度。这一修正由均匀链的静态响应唯一确定，无需额外拟合参数。
 
 为将式 [(19)](#eq-correction) 推广到一般的非均匀密度分布，我们引入光滑的密度映射 $u_i=h(\rho_i)$，并选取随试探密度光滑变化的参考密度 $r_*[\boldsymbol{\rho}]$。对所考察的每个均匀密度 $r$，我们要求 $r_*[r\mathbf{1}]=r$ 且 $h'(r)\ne0$。记 $u_q$ 为 $u_i$ 的傅里叶分量，非局域响应修正（NRC）泛函可写为
 
@@ -33,7 +31,7 @@ F_{\mathrm{NRC}}[\boldsymbol{\rho}]
 \tag{20}
 $$
 
-其中 $\mathcal R$ 为光滑修正项，其能量展开从三阶开始。在均匀态下，非零波矢对应的傅里叶分量 $u_q$ 均为零。因此，非局域修正及其一阶变分均为零，均匀态能量和状态方程保持不变。
+其中 $\mathcal R$ 为任意满足能量展开从三阶开始的光滑修正项。在均匀态下，非零波矢对应的傅里叶分量 $u_q$ 均为零，泛函回归到LDA。
 
 令 $\rho_i=r+\eta_i$。当 $q\ne0$ 时，$u_q=h'(r)\eta_q+O(\|\boldsymbol{\eta}\|^2)$，故 $|u_q|^2$ 中的因子 $[h'(r)]^2$ 与式 [(20)](#eq-nrc-general) 分母中的相应因子抵消。只要非局域修正核 $W(q;r)=\Delta K(q;r)/[h'(r)]^2$ 关于 $r$ 连续，参考密度的变化就不影响二阶能量。于是
 
@@ -45,9 +43,9 @@ K_{\mathrm{NRC}}(q;r)
 \tag{21}
 $$
 
-该式对包括零波矢在内的所有 $q$ 均成立。因此，只要均匀链的状态方程和静态响应精确，NRC 就能恢复各个波矢下的精确线性响应。
+该式对包括零波矢在内的所有 $q$ 均成立。因此，采用均匀链的精确状态方程和静态响应函数构造 NRC 泛函，就能准确给出任意弱外场调制引起的一阶密度变化。
 
-线性响应并未唯一确定 $h$ 和 $r_*$。下面根据两个模型各自的对称性选取这两个量，并取 $\mathcal R=0$。
+要求泛函再现精确的静态响应函数，并不能唯一确定 $h$ 和 $r_*$。下面根据两个模型各自的对称性选取这两个量，并取 $\mathcal R=0$。
 
 在 TFIM 中，独立翻转任意格点上 $\rho_i$ 的符号，内部能量泛函保持不变 [@mao_testing_2021]。因此，我们采用平方密度 $u_i=\rho_i^2$ 和均方根密度 $r_*=(L^{-1}\sum_i\rho_i^2)^{1/2}$。当 $r_*>0$ 时，修正后的泛函为
 

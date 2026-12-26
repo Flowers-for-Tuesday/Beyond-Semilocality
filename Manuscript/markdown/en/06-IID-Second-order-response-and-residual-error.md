@@ -6,7 +6,7 @@ bibliography: ../../tex/v2.0/references.bib
 
 <a id="sec-secondorder"></a>
 
-Different forms of NRC can give the same linear response but different nonlinear responses. We now ask whether the NRC functional also constrains the higher-order density response.
+Different forms of the NRC functional can restore the exact linear response yet predict different higher-order changes in the density. Given the static response function at each background field, which parts of the second-order density change can we determine?
 
 Consider an external field $g_i=g+\lambda v_i$ on a finite periodic chain. Keeping the spatial profile $\boldsymbol v$ fixed, we expand the density in powers of the modulation amplitude $\lambda$,
 
@@ -18,7 +18,7 @@ $$
 \tag{26}
 $$
 
-If an approximate functional gives the correct density in the uniform background field, the density error after applying the modulation is
+Here $a_i$ and $b_i$ are the first- and second-order coefficients in the density expansion, respectively. The corresponding first- and second-order density changes are $\lambda a_i$ and $\lambda^2 b_i$ at site $i$. If an approximate functional gives the correct density in the uniform background field, the density error after applying the modulation is
 
 <a id="eq-error"></a>
 
@@ -28,7 +28,7 @@ $$
 \tag{27}
 $$
 
-By Eq. [(21)](05-IIC-Nonlocal-response-correction.md#eq-match), the first-order density error of NRC vanishes for any modulation profile. Thus, given the exact equation of state and static response of the uniform chain, the density error at fixed ring length $L$ and background field $g$ is $O(\lambda^2)$.
+By Eq. [(21)](05-IIC-Nonlocal-response-correction.md#eq-match), the first-order density error of NRC vanishes for any modulation profile. Thus, given the exact equation of state and static response function of the uniform chain, the density error at fixed ring length $L$ and background field $g$ is $O(\lambda^2)$.
 
 To identify the source of the residual error, we substitute Eq. [(26)](#eq-response) into Eq. [(5)](03-IIA-Spin-models-and-static-response.md#eq-euler) and retain terms through second order in $\lambda$.
 Defining the third derivatives of the functional at uniform density by $T_{ijk}=\partial^3F/\partial\rho_i\partial\rho_j\partial\rho_k$, we obtain
@@ -40,9 +40,9 @@ b_i=-\frac12\sum_{jkl}\chi_{ij}T_{jkl}a_k a_l
 \tag{28}
 $$
 
-The Hessian at a single uniform state does not fully determine the third derivatives $T_{ijk}$. Knowing how the linear response varies with the uniform background field, however, determines the part of the second-order response that changes the mean density of the chain.
+The stiffness matrix at a single uniform density does not determine all the third derivatives $T_{ijk}$ of the functional. However, knowing how the static response function varies with the uniform background field suffices to determine the second-order change in the mean density of the chain.
 
-To distinguish changes in the mean density from the redistribution of density among sites, we decompose $b_i$ into a uniform component $\bar b=L^{-1}\sum_i b_i$ and a nonuniform component $b_{i,\perp}=b_i-\bar b$. The root-mean-square values of the total second-order response and its nonuniform component are, respectively,
+To distinguish changes in the mean density from the redistribution of density among sites, we decompose $b_i$ into a uniform component $\bar b=L^{-1}\sum_i b_i$ and a nonuniform component $b_{i,\perp}=b_i-\bar b$. The root-mean-square values of the second-order coefficient $b_i$ and its nonuniform component $b_{i,\perp}$ over all sites are, respectively,
 
 <a id="eq-r2"></a>
 
@@ -90,4 +90,4 @@ b_i^{\mathrm{NRC}}-b_i
 \tag{32}
 $$
 
-Regardless of its share of the total second-order response, the uniform component cancels exactly in the second-order density error. The residual second-order density error therefore directly reflects how accurately NRC predicts the nonuniform second-order response.
+However large the second-order change in the mean density, it cancels exactly when we calculate the NRC prediction error. The residual second-order density error comes entirely from the error in predicting the nonuniform component $b_{i,\perp}$.

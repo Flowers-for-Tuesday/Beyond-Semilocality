@@ -46,9 +46,7 @@ $$
 where $Z|a\rangle=e^{2\pi ia/3}|a\rangle$ and $X|a\rangle=|(a+1)\bmod 3\rangle$ for $a=0,1,2$.
 The operator coupled to the field is $O_i=(X_i+X_i^\dagger)/2$, and the corresponding density $\langle X_i+X_i^\dagger\rangle/2$ lies in the interval $[-1/2,1]$.
 
-In the thermodynamic limit, increasing the uniform positive transverse field $g$ drives both chains through a continuous quantum phase transition from the ordered phase to the paramagnetic phase at $g_c=1$ [@pfeuty1970; @wu1982; @vongehlen1986]. Although the transverse density is not the order parameter of the transition, its critical fluctuations reflect those of the energy density. We can therefore compare the response of the same physical quantity in two universality classes.
-
-We separate the ground-state energy into the internal energy and the energy of coupling to the external field. The Legendre–Fenchel transform of $E_0$ gives [@lieb1983]
+In the thermodynamic limit, increasing the transverse field $g$ drives both chains through a continuous quantum phase transition from the ordered phase to the paramagnetic phase at $g_c=1$ [@pfeuty1970; @wu1982; @vongehlen1986]. We separate the ground-state energy into the internal energy and the energy of coupling to the external field. The Legendre–Fenchel transform of $E_0$ gives [@lieb1983]
 
 <a id="eq-legendre"></a>
 
@@ -93,11 +91,11 @@ $$
 
 Given the exact internal energy per site $f_{\mathrm{hom}}(r)$ of the uniform chain, the LDA yields the correct energy and density in any uniform field. In Eq. [(7)](#eq-lda), however, the density at each site depends only on the field at that site.
 
-The effect of a change in the field at site $j$ on the density at site $i$ is described by the static response function $\chi_{ij}=\partial\rho_i/\partial g_j$. Differentiating both sides of Eq. [(5)](#eq-euler) with respect to the density gives the Hessian of the internal energy functional, $K_{ij}=\partial^2 F/\partial\rho_i\partial\rho_j$. Near a uniform state, $\delta\boldsymbol{\rho}=\chi\delta\boldsymbol{g}$ and $\delta\boldsymbol{g}=K\delta\boldsymbol{\rho}$.
+The static response matrix element $\chi_{ij}=\partial\rho_i/\partial g_j$ describes how a change in the field at site $j$ affects the density at site $i$. Conversely, differentiating both sides of Eq. [(5)](#eq-euler) with respect to $\rho_j$ gives $\partial g_i/\partial\rho_j=\partial^2 F/\partial\rho_i\partial\rho_j$. These second derivatives form the stiffness matrix $K$, whose elements we denote by $K_{ij}$. Near a uniform state, $\delta\boldsymbol{\rho}=\chi\delta\boldsymbol{g}$ and $\delta\boldsymbol{g}=K\delta\boldsymbol{\rho}$.
 
-By translational symmetry, the elements of both the static response matrix and the Hessian depend only on the separation between sites. The Fourier transform diagonalizes both matrices, so we can invert them separately at each wave vector. We use $\eta_q=\sum_j e^{-iqj}\eta_j$ with $q=2\pi n/L$ and a factor of $1/L$ in the inverse transform. When the static response matrix is invertible, we have
+By translational symmetry, the elements of $\chi$ and $K$ depend only on the separation between sites. The Fourier transform diagonalizes both matrices, so we can invert them separately at each wave vector. We use $\eta_q=\sum_j e^{-iqj}\eta_j$ with $q=2\pi n/L$. We write $\chi(q;g)$ for the static response function at wave vector $q$. When $\chi$ is invertible, we have
 
-<a id="eq-hessian"></a>
+<a id="eq-stiffness-response"></a>
 
 $$
 K(q;r)=\frac{1}{\chi(q;g(r))},\qquad
@@ -118,7 +116,7 @@ F[r\mathbf{1}+\boldsymbol{\eta}]={}&L\,f_{\mathrm{hom}}(r)+g(r)\sum_i\eta_i\\
 \tag{9}
 $$
 
-For a density wave with zero spatial mean, the first-order term vanishes. At fixed amplitude, a larger $K(q;r)$ means that exciting the density wave costs more energy and that the chain responds more weakly to a field of the corresponding wavelength. We refer to $K(q;r)$ as the density-wave stiffness, or simply the stiffness. We call its value at zero wave vector the uniform stiffness.
+For a density wave with zero spatial mean, the first-order term vanishes. At fixed amplitude, the larger $K(q;r)$ is, the more energy it costs to excite the density wave. Conversely, for a weak field modulation of fixed amplitude, a larger $K(q;r)$ reduces the amplitude of the induced density wave. We refer to $K(q;r)$ as the density-wave stiffness, or simply the stiffness. We call the stiffness at zero wave vector, $K(0;r)$, the uniform stiffness.
 
-The LDA assigns the same stiffness $K(0;r)$ to all wave vectors. To test this approximation, it suffices to calculate the static response of the uniform chain at each wave vector [@kubo1957]. For the TFIM, we use the Jordan–Wigner and Bogoliubov transformations to evaluate the contribution of two-quasiparticle excitations [@pfeuty1970]. For the Potts chain, we perform exact diagonalization (ED) in the zero-charge sector with even charge-conjugation parity and then solve the projected equation in the appropriate momentum sector. The calculations of the ground-state energy and static response in a uniform field for both models are given in [Sec. A of the Supplemental Material](12-Supplemental-Material.md#sec-a).
+The LDA assigns the same stiffness $K(0;r)$ to all wave vectors. To test this approximation, it suffices to calculate the static response function $\chi(q;g)$ of the uniform chain [@kubo1957]. For the TFIM, we use the Jordan–Wigner and Bogoliubov transformations to evaluate the contribution of two-quasiparticle excitations [@pfeuty1970]. For the Potts chain, we perform exact diagonalization (ED) in the zero-charge sector with even charge-conjugation parity and then solve the projected equation in the appropriate momentum sector. The methods used to calculate the ground-state energy and $\chi(q;g)$ for both models are described in [Sec. A of the Supplemental Material](12-Supplemental-Material.md#sec-a).
 
