@@ -1,0 +1,36 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,bm}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\definecolor{ink}{HTML}{192F43}
+\definecolor{accent}{HTML}{006E73}
+\begin{document}
+\begin{tikzpicture}[
+  x=1pt,y=1pt,font=\sffamily\fontsize{9.5}{11}\selectfont,
+  text=ink,draw=ink,line width=.6pt,
+  box/.style={draw=ink,minimum height=20pt,minimum width=100pt,inner sep=1pt},
+  flow/.style={-{Stealth[length=4pt,width=3.5pt]},line width=.8pt},
+  loop arrow/.style={flow,draw=accent},
+  branch/.style={font=\sffamily\small,inner sep=1pt}]
+\node[box] (data) at (0,0) {$g(r),\quad\Delta K(q;r)$};
+\node[box] (init) at (122,0) {$\rho_i^{(0)}=r(g_i)$};
+\node[box] (kernel) at (0,-34)
+  {$\bm{\rho}^{(n)}\mapsto r_*\mapsto W,\,\partial_{r_*}W$};
+\node[box] (energy) at (122,-34)
+  {$\mathcal{E},\quad s_i=\partial\mathcal{E}/\partial\rho_i$};
+\node[diamond,draw=ink,aspect=3.2,minimum width=100pt,inner sep=0pt]
+  (test) at (122,-70) {$\max_i |s_i|<\varepsilon_{\mathrm{tol}}$?};
+\node[box,draw=accent] (step) at (0,-70)
+  {$\bm{\rho}^{(n)}\xrightarrow{\text{\sffamily L-BFGS-B}}\bm{\rho}^{(n+1)}$};
+\node[box,minimum width=60pt,minimum height=18pt,rounded corners=9pt,draw=accent]
+  (result) at (122,-107) {$\bm{\rho}^{\mathrm{NRC}}$};
+\draw[flow] (data.south) -- (kernel.north);
+\draw[flow,rounded corners=3pt] (init.south) -- (122,-17)
+  -| ([xshift=29pt]kernel.north);
+\draw[flow] (kernel.east) -- (energy.west);
+\draw[flow] (energy.south) -- (test.north);
+\draw[loop arrow] (test.west) -- node[branch,above=1pt,text=accent]{No} (step.east);
+\draw[loop arrow] (step.north) -- (kernel.south);
+\draw[flow] (test.south) -- node[branch,right=2pt]{Yes} (result.north);
+\end{tikzpicture}
+\end{document}
