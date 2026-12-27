@@ -1,0 +1,869 @@
+% Compile from this directory with latexmk -pdf manuscript_v3.2.tex
+\documentclass[aps,prb,reprint,floatfix,amsmath,amssymb,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx,bm}
+\usepackage{xcolor}
+\definecolor{refblue}{HTML}{064FBC}
+\usepackage[colorlinks=true,citecolor=refblue,linkcolor=refblue,urlcolor=refblue]{hyperref}
+% Keep REVTeX's numeric citation style, including sorting and compression.
+\DeclareRobustCommand{\prbcite}[1]{{\small\color{refblue}\cite{#1}}}
+% Include the parentheses in the clickable equation number.
+\renewcommand{\eqref}[1]{\hyperref[#1]{\textup{(\ref*{#1})}}}
+\hypersetup{pdftitle={Quantum-critical constraints on the range of density functionals},
+  pdfauthor={Mingzheng Xu},pdfsubject={Transverse densities in the Ising and three-state Potts chains}}
+\begin{document}
+\title{Quantum-critical constraints on the range of density functionals}
+\author{Mingzheng Xu}
+\affiliation{School of Physics, Peking University, Beijing, China}
+\date{December 27, 2026}
+\begin{abstract}
+
+The exact density functional of a quantum spin chain may require long-range couplings even when the interactions are confined to nearest neighbors. We study the transverse-field Ising chain and the three-state quantum Potts chain. We show that a functional of fixed finite range can reproduce the full linear response if and only if the exact stiffness $K(q)$ is an even trigonometric polynomial of finite degree. In the thermodynamic limit, the critical stiffness of each model is nonanalytic and thus fails to meet this condition. Using the static response function of the uniform chain, we construct a nonlocal response correction (NRC) that preserves the uniform equation of state and restores the exact stiffness at every wave vector. This eliminates the first-order density error. We further show that NRC gives the exact second-order change in the mean density of the chain. Our numerical results show that the NRC functional substantially improves density predictions near criticality. The residual second-order density error is suppressed near the critical field, indicating that quantum criticality also affects higher-order errors in density functionals.
+
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction}
+
+Density functional theory (DFT) expresses the ground-state energy of an interacting electron system as a functional of the electron density~\prbcite{hohenberg1964,kohn_self-consistent_1965}. Approximations to the exchange-correlation energy, such as the local density approximation (LDA) and the generalized gradient approximation (GGA), have made DFT widely applicable to first-principles calculations~\prbcite{perdew_generalized_1996}. The LDA depends only on the local density, whereas the GGA also accounts for its spatial gradient. These local and semilocal approximations have limitations. In periodic insulators, for example, the exact exchange-correlation kernel diverges in the long-wavelength limit, a behavior that standard local and semilocal approximations cannot reproduce~\prbcite{ghosez_long-wavelength_1997}. Improving these approximations requires understanding when the exact functional needs nonlocal information about the density.
+
+Many-body lattice models provide a convenient setting for studying this question. Exact solutions of uniform lattice models have been used to construct and test local density functionals for strongly correlated systems~\prbcite{schonhammer_density-functional_1995,lima_density_2003}. DFT has also been extended to quantum spin systems, where the external field and the spin expectation value conjugate to it play the roles of the external potential and the generalized density, respectively~\prbcite{libero_spin-distribution_2003,wu_linking_2006,alcaraz_density_2007}. On a lattice, the distance between the sites coupled by a functional provides a measure of its range. Recent work on machine-learned density functionals has introduced approximations with adjustable range to study how nonlocal density information affects predictive accuracy~\prbcite{lubasch_systematic_2016,nelson_machine-learning_2021,cronin_machine_2025}.
+
+The effect of quantum criticality on the range of a functional is of particular interest. In the transverse-field Ising chain, a nearest-neighbor GGA substantially improves on the LDA, yet the error distributions of both approximations remain closely tied to the critical behavior of the system~\prbcite{mao_testing_2021}. Studies of nonlocal functionals based on deep learning have also found that near criticality, prediction accuracy is particularly sensitive to the system size used for training~\prbcite{costa_deep_2023}. As the system approaches a continuous quantum phase transition, the correlation length grows. Even a field that varies little between adjacent sites can then change appreciably over one correlation length~\prbcite{sondhi_continuous_1997}. How does quantum criticality constrain the range of a density functional?
+
+Static response theory offers a direct way to analyze the spatial structure of density functionals and improve approximate functionals. In orbital-free DFT, the static response of the uniform electron gas has been widely used to constrain the construction of nonlocal kinetic energy functionals~\prbcite{wang1992,wang_orbital-free_1999,mi_nonlocal_2018}. Calculations for inhomogeneous systems also show that imposing this constraint helps predict the density response accurately~\prbcite{moldabekov_imposing_2023}. These results motivate us to use the static response of a uniform system to identify the limitations of finite-range functionals and construct a nonlocal correction.
+
+We study the transverse-field Ising model (TFIM) and the three-state quantum Potts chain. Both models have microscopic exchange interactions confined to nearest neighbors, yet they belong to different universality classes. In Sec.~\ref{sec:theory}, we apply spin DFT to both models. In Sec.~\ref{sec:range}, we derive a necessary and sufficient condition for a functional of fixed finite range to reproduce the full linear response. We then examine how the different forms of the critical stiffness affect the accuracy of density predictions from finite-range functionals.
+
+In Sec.~\ref{sec:nrc}, we use the static response of the uniform chain to construct a nonlocal response correction (NRC) functional that preserves the exact uniform equation of state and restores the exact linear response. In Sec.~\ref{sec:secondorder}, we examine how matching the exact linear response constrains the second-order density response and identify the source of the residual NRC error. In Sec.~\ref{sec:numerics}, we test these theoretical results numerically. We investigate how the range of the functional and the field modulation affect the accuracy of density predictions and how the residual higher-order density error behaves near the critical field.
+
+% Balance the introduction and start Section II on a new page.
+\onecolumngrid
+\clearpage
+\twocolumngrid
+\section{Theoretical framework}
+
+\subsection{Spin models and static response}\label{sec:theory}
+
+Consider a one-dimensional periodic chain of $L$ sites at zero temperature.
+We set both the lattice spacing and the exchange coupling strength to 1. At site $i$, the external field $g_i$ couples to the operator $O_i$. The Hamiltonian and the corresponding density are
+\begin{equation}
+H[\boldsymbol{g}]=H_{\mathrm{int}}-\sum_i g_i O_i,\qquad
+\rho_i=\langle O_i\rangle=-\frac{\partial E_0}{\partial g_i},
+\label{eq:density}
+\end{equation}
+where $E_0$ is the ground-state energy. The last equality follows from the Hellmann--Feynman theorem~\prbcite{wu_linking_2006,alcaraz_density_2007}.
+
+In terms of Pauli matrices, the TFIM Hamiltonian is
+\begin{equation}
+H_{\mathrm{I}}=-\sum_i \sigma_i^z\sigma_{i+1}^z-\sum_i g_i\sigma_i^x.
+\label{eq:ising}
+\end{equation}
+
+Here $O_i=\sigma_i^x$, and the density is the transverse magnetization $\langle\sigma_i^x\rangle\in[-1,1]$~\prbcite{mao_testing_2021}.
+For the three-state Potts chain, the Hamiltonian is
+\begin{equation}
+\begin{aligned}
+H_{\mathrm{P}}={}&-\tfrac12\sum_i(Z_i Z_{i+1}^\dagger+Z_i^\dagger Z_{i+1}) \\
+&-\tfrac12\sum_i g_i(X_i+X_i^\dagger),
+\end{aligned}
+\label{eq:potts}
+\end{equation}
+where $Z|a\rangle=e^{2\pi ia/3}|a\rangle$ and $X|a\rangle=|(a+1)\bmod 3\rangle$ for $a=0,1,2$.
+The operator coupled to the field is $O_i=(X_i+X_i^\dagger)/2$, and the corresponding density $\langle X_i+X_i^\dagger\rangle/2$ lies in the interval $[-1/2,1]$.
+
+In the thermodynamic limit, increasing the transverse field $g$ drives both chains through a continuous quantum phase transition from the ordered phase to the paramagnetic phase at $g_c=1$~\prbcite{pfeuty1970,wu1982,vongehlen1986}. We separate the ground-state energy into the internal energy and the energy of coupling to the external field. The Legendre--Fenchel transform of $E_0$ gives~\prbcite{lieb1983}
+\begin{equation}
+\begin{aligned}
+F[\boldsymbol{\rho}]&=\sup_{\boldsymbol{g}}\bigl\{E_0[\boldsymbol{g}]+\boldsymbol{g}\cdot\boldsymbol{\rho}\bigr\},\\
+E_0[\boldsymbol{g}]&=\min_{\boldsymbol{\rho}}\bigl\{F[\boldsymbol{\rho}]-\boldsymbol{g}\cdot\boldsymbol{\rho}\bigr\}.
+\end{aligned}
+\label{eq:legendre}
+\end{equation}
+
+The first equation defines the internal energy functional $F$, which is independent of the external field. The second identifies the density that minimizes the total energy in a given field as the ground-state density.
+If the minimum lies in the interior of the density domain and the functional is differentiable there, the density satisfies
+\begin{equation}
+\frac{\partial F}{\partial\rho_i}=g_i.
+\label{eq:euler}
+\end{equation}
+
+In a uniform field, we denote the ground-state energy per site by $e(g)=E_0[g\mathbf{1}]/L$ and the uniform density by $r(g)=-e'(g)$, where $\mathbf{1}$ is the vector with all entries equal to 1. On any interval where $r(g)$ is strictly monotonic in the field strength, we can invert this relation to obtain the field $g(r)$ as a function of density. The internal energy per site and its derivative are then
+\begin{equation}
+f_{\mathrm{hom}}(r)=e(g(r))+g(r)r,\qquad f_{\mathrm{hom}}'(r)=g(r).
+\label{eq:hom}
+\end{equation}
+
+For the TFIM, the gap $2|g-1|$ closes at $g_c$, where $e_{\mathrm I}=-4/\pi$ and $r_c=2/\pi$~\prbcite{pfeuty1970}. For the Potts chain, we obtain the uniform equation of state numerically.
+
+Applying Eq.~\eqref{eq:hom} site by site to a nonuniform system gives the local density approximation~\prbcite{alcaraz_density_2007,mao_testing_2021},
+\begin{equation}
+F_{\mathrm{LDA}}[\boldsymbol{\rho}]=\sum_i f_{\mathrm{hom}}(\rho_i),\qquad
+\rho_i^{\mathrm{LDA}}=r(g_i).
+\label{eq:lda}
+\end{equation}
+
+Given the exact internal energy per site $f_{\mathrm{hom}}(r)$ of the uniform chain, the LDA yields the correct energy and density in any uniform field. In Eq.~\eqref{eq:lda}, however, the density at each site depends only on the field at that site.
+
+The static response matrix element $\chi_{ij}=\partial\rho_i/\partial g_j$ describes how a change in the field at site $j$ affects the density at site $i$. Conversely, differentiating both sides of Eq.~\eqref{eq:euler} with respect to $\rho_j$ gives $\partial g_i/\partial\rho_j=\partial^2 F/\partial\rho_i\partial\rho_j$. These second derivatives form the stiffness matrix $K$, whose elements we denote by $K_{ij}$. Near a uniform state, $\delta\boldsymbol{\rho}=\chi\delta\boldsymbol{g}$ and $\delta\boldsymbol{g}=K\delta\boldsymbol{\rho}$.
+
+By translational symmetry, the elements of $\chi$ and $K$ depend only on the separation between sites. The Fourier transform diagonalizes both matrices, so we can invert them separately at each wave vector. We use $\eta_q=\sum_j e^{-iqj}\eta_j$ with $q=2\pi n/L$. We write $\chi(q;g)$ for the static response function at wave vector $q$. When $\chi$ is invertible, we have
+\begin{equation}
+K(q;r)=\frac{1}{\chi(q;g(r))},\qquad
+K(0;r)=\frac{dg}{dr}=f_{\mathrm{hom}}''(r).
+\label{eq:stiffness-response}
+\end{equation}
+
+For a small density variation $\boldsymbol{\eta}$, the internal energy has the expansion
+\begin{equation}
+\begin{aligned}
+F[r\mathbf{1}+\boldsymbol{\eta}]={}&L\,f_{\mathrm{hom}}(r)+g(r)\sum_i\eta_i\\
+&+\frac{1}{2L}\sum_q K(q;r)|\eta_q|^2
++O(\|\boldsymbol{\eta}\|^3).
+\end{aligned}
+\label{eq:expansion}
+\end{equation}
+
+For a density wave with zero spatial mean, the first-order term vanishes. At fixed amplitude, the larger $K(q;r)$ is, the more energy it costs to excite the density wave. Conversely, for a weak field modulation of fixed amplitude, a larger $K(q;r)$ reduces the amplitude of the induced density wave. We refer to $K(q;r)$ as the density-wave stiffness, or simply the stiffness. We call the stiffness at zero wave vector, $K(0;r)$, the uniform stiffness.
+
+The LDA assigns the same stiffness $K(0;r)$ to all wave vectors. To test this approximation, it suffices to calculate the static response function $\chi(q;g)$ of the uniform chain~\prbcite{kubo1957}. For the TFIM, we use the Jordan--Wigner and Bogoliubov transformations to evaluate the contribution of two-quasiparticle excitations~\prbcite{pfeuty1970}. For the Potts chain, we perform exact diagonalization (ED) in the zero-charge sector with even charge-conjugation parity and then solve the projected equation in the appropriate momentum sector. The methods used to calculate the ground-state energy and $\chi(q;g)$ for both models are described in Sec.~\ref{sec:a} of the Supplemental Material.
+
+\subsection{Critical constraints on finite-range functionals}\label{sec:range}
+
+When the density varies slowly in space, a natural way to improve the LDA is to consider density differences between adjacent sites.
+For the TFIM, the generalized gradient approximation (GGA) proposed by Mao \textit{et al.} takes the form~\prbcite{mao_testing_2021}
+\begin{equation}
+F_{\mathrm{GGA}}=F_{\mathrm{LDA}}+
+J_{\mathrm{eff}}\sum_i(\rho_i^2-\rho_{i+1}^2)^2,
+\label{eq:gga}
+\end{equation}
+where $J_{\mathrm{eff}}=0.35$ was determined by fitting ground-state energies. Using squared densities ensures that changing the sign of the density at any one site leaves the energy unchanged.
+We set $\rho_i=r+\eta_i$ and retain terms to first order in $\boldsymbol{\eta}$.
+Comparing the resulting second-order energy with Eq.~\eqref{eq:expansion} gives
+\begin{equation}
+K_{\mathrm{GGA}}(q;r)=K(0;r)+32J_{\mathrm{eff}}r^2\sin^2(q/2).
+\label{eq:kgga}
+\end{equation}
+
+This gradient correction vanishes for a uniform density. For a slowly varying density, it is proportional to $q^2$.
+
+Figure~\ref{fig:stiffness} shows what happens as the gap closes in the TFIM. At $g=0.92$, the exact solution and the GGA yield the same finite stiffness at $q=0$ and agree closely at small $q$. At $g=1$, both give zero uniform stiffness, yet their long-wavelength stiffnesses differ markedly.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/stiffness.pdf}
+\caption{\label{fig:stiffness}Long-wavelength stiffness of the infinite Ising chain. The solid curves show the exact stiffness obtained from the static response function in the thermodynamic limit using Eq.~\eqref{eq:stiffness-response}. Details of the calculation are given in Sec.~\ref{sec:a} of the Supplemental Material. The dashed curves show the nearest-neighbor GGA results from Eq.~\eqref{eq:kgga}. At each field strength, the two give the same uniform stiffness. At $g=1$, the GGA severely underestimates the energy cost of long-wavelength density fluctuations.}
+\end{figure}
+
+This discrepancy arises from the long-wavelength behavior of the static response function $\chi(q;1)$ at criticality. In both models, the scaling dimension $x_\varepsilon$ of the energy density determines how rapidly density correlations decay with distance. For the Ising chain, $x_\varepsilon=1$, and $\chi_{\mathrm I}(q;1)$ diverges logarithmically. For the Potts chain, $x_\varepsilon=4/5$, and $\chi_{\mathrm P}(q;1)$ exhibits a power-law divergence proportional to $|q|^{-2/5}$~\prbcite{vongehlen1986,lencses_excited_2014}. For the derivation, see Sec.~\ref{sec:b} of the Supplemental Material.
+
+Since $K=1/\chi$, the critical stiffnesses in the thermodynamic limit have the following asymptotic forms as $|q|\to0$,
+\begin{equation}
+\begin{aligned}
+K_{\mathrm{I}}(q;r_c)&\sim\frac{\pi}{\log(\Lambda/|q|)},\\
+K_{\mathrm{P}}(q;r_c)&\sim A_{\mathrm{P}}|q|^{2/5},
+\end{aligned}
+\label{eq:critical}
+\end{equation}
+where $r_c$ is the critical density of the respective model, $\Lambda$ is a microscopic wave-vector scale, and $A_{\mathrm{P}}>0$. The two critical stiffnesses approach zero in different ways, but both decay more slowly than $q^2$. This explains the discrepancy in Fig.~\ref{fig:stiffness}. Although the nearest-neighbor GGA gives the correct uniform stiffness at criticality, its long-wavelength stiffness is proportional to $q^2$. It therefore underestimates the energy cost of long-wavelength density fluctuations.
+
+If we progressively extend the range of the functional, can we reproduce the exact stiffness at some finite range?
+
+We define the range of a functional as the largest site separation for which $K_{ij}$ can be nonzero at uniform density. We denote this separation by $R$. This definition also applies to functionals containing products of densities at multiple sites.
+After Fourier transformation, the coupling between two sites separated by $\ell$ contributes a term proportional to $\cos(\ell q)$ to the stiffness.
+Adding the $R=0$ contribution, $K(0;r)$, we find that any translationally invariant functional of range $R$ satisfies
+\begin{equation}
+\begin{aligned}
+K_R(q;r)-K(0;r)
+&=2\sum_{\ell=1}^R b_\ell(r)[1-\cos(\ell q)]\\
+&=q^2\sum_{\ell=1}^R\ell^2 b_\ell(r)+O(q^4).
+\end{aligned}
+\label{eq:range}
+\end{equation}
+
+Conversely, Eq.~\eqref{eq:range} gives the condition under which a finite-range functional can reproduce the exact stiffness at every wave vector.
+Suppose that at the critical density $r_c$, the exact stiffness $K(q;r_c)$ can be represented for all wave vectors $q$ by a single even trigonometric polynomial of degree at most $R$. Suppose also that $R$ remains fixed as the system size increases. We can then construct the functional
+\begin{equation}
+F_R[\boldsymbol{\rho}]=F_{\mathrm{LDA}}[\boldsymbol{\rho}]
++\frac12\sum_i\sum_{\ell=1}^{R} b_\ell(r_c)
+(\rho_i-\rho_{i+\ell})^2.
+\label{eq:finite-example}
+\end{equation}
+
+The added term vanishes for any uniform density. Since the LDA already gives the correct uniform stiffness, the second derivatives of the added term supply exactly the missing contribution $K(q;r_c)-K(0;r_c)$.
+This functional of range $R$ therefore reproduces the static response function of the critical state at every wave vector. Where the stiffness $K$ vanishes, it also reproduces the divergence of $\chi$. Quantum criticality alone does not require long-range couplings. Whether they are needed depends on how the critical stiffness varies with the wave vector.
+
+Even if a finite-range functional cannot reproduce the exact stiffness at every wave vector, it may accurately predict the density changes induced by a long-wavelength field. Away from criticality, the correlation length is finite and $\chi(0;g)$ is finite and nonzero. The exact stiffness then has an analytic expansion in even powers of the wave vector about $q=0$. For any fixed finite $R$, the stiffness in Eq.~\eqref{eq:range} has an expansion of the same form. Matching the coefficient of $q^2$ therefore reduces the long-wavelength stiffness error from $O(q^2)$ to $O(q^4)$. This explains why, away from criticality, finite-range functionals often predict the induced density-wave amplitude accurately when the field wavelength is much longer than the correlation length.
+
+Although a functional of fixed finite range cannot reproduce the critical stiffness of either model exactly, the two forms of nonanalyticity may lead to different prediction errors in the two models.
+
+So far we have considered the limit $q\to0$ at the critical point. To compare density prediction errors in the two models near criticality, we now approach the critical point from either side of the transition while holding $q\xi$ at a nonzero constant. The modulation wavelength thus remains comparable to the correlation length $\xi$.
+
+In the critical crossover regime, the uniform stiffness $K(0;r)$ is still positive. The LDA, for example, gives the exact uniform stiffness but neglects the wave-vector-dependent part of the stiffness,
+\begin{equation}
+\Delta K(q;r)=K(q;r)-K(0;r).
+\label{eq:delta}
+\end{equation}
+
+In the linear-response limit, the amplitude of the density wave induced by a field of wave vector $q$ is inversely proportional to the stiffness. Thus, if a finite-range functional gives a stiffness $K_R(q;r)>0$, the relative error in the density-wave amplitude is
+\begin{equation}
+\epsilon_R(q;r)
+=\frac{|K_R(q;r)-K(q;r)|}{K_R(q;r)}.
+\label{eq:relative-response}
+\end{equation}
+
+Substituting the LDA stiffness $K(0;r)$ into Eq.~\eqref{eq:relative-response} gives $\epsilon_{\mathrm{LDA}}=|\Delta K(q;r)|/K(0;r)$. For the Ising chain, let $m=|g-1|$. At fixed $q\xi$, $\chi_{\mathrm I}(0;g)$ and $\chi_{\mathrm I}(q;g)$ share the same logarithmically divergent term. The uniform stiffness is therefore of order $1/\log(1/m)$, whereas the stiffness correction $\Delta K$ is only of order $1/\log^2(1/m)$. It follows that
+\begin{equation}
+\epsilon_{\mathrm{LDA}}^{\mathrm I}
+=O\!\left(\frac{1}{\log(1/m)}\right).
+\label{eq:lda-ising-error}
+\end{equation}
+
+For the Potts chain, the leading term in the stiffness already depends on the wave vector. Both $\Delta K$ and the uniform stiffness are of order $\xi^{-2/5}$, so that
+\begin{equation}
+\epsilon_{\mathrm{LDA}}^{\mathrm P}
+\simeq\left|\mathcal K_\pm(q\xi)-1\right|,
+\label{eq:lda-potts-error}
+\end{equation}
+where $\mathcal K_\pm$ are the stiffness scaling functions on the two sides of the transition and satisfy $\mathcal K_\pm(0)=1$. The scaling relations are derived in Sec.~\ref{sec:b} of the Supplemental Material.
+
+Thus, when the modulation wavelength is comparable to the correlation length, the relative LDA error in the Ising chain slowly vanishes as $m\to0$. In the Potts chain, it generally approaches a nonzero value. A finite-range functional may therefore predict the induced density-wave amplitude accurately in the Ising chain even if it describes the wave-vector dependence of the stiffness poorly. In the Potts chain, neglecting $\Delta K$ introduces an error in the leading term of the stiffness and may thus lead to larger density prediction errors.
+
+\subsection{Nonlocal response correction}\label{sec:nrc}
+
+As we saw in Eq.~\eqref{eq:expansion}, the LDA gives the correct energy and first derivative at the uniform state but assigns the same stiffness $K(0;r)$ to all wave vectors. To recover the stiffness at each wave vector, we need only supplement the second-order energy with the term
+\begin{equation}
+G^{(2)}[\boldsymbol{\eta};r]=\frac{1}{2L}\sum_{q\ne0}
+\Delta K(q;r)|\eta_q|^2.
+\label{eq:correction}
+\end{equation}
+
+To extend Eq.~\eqref{eq:correction} to general nonuniform density profiles, we introduce a smooth density map $u_i=h(\rho_i)$ and choose a reference density $r_*[\boldsymbol{\rho}]$ that varies smoothly with the trial density. For each uniform density $r$ considered, we require $r_*[r\mathbf{1}]=r$ and $h'(r)\ne0$. Let $u_q$ denote the Fourier components of $u_i$. We can then write the nonlocal response correction (NRC) functional as
+\begin{equation}
+\begin{aligned}
+F_{\mathrm{NRC}}[\boldsymbol{\rho}]
+={}&F_{\mathrm{LDA}}[\boldsymbol{\rho}]\\
+&+\frac{1}{2L[h'(r_*)]^2}
+\sum_{q\ne0}\Delta K(q;r_*)|u_q|^2\\
+&+\mathcal{R}[\boldsymbol{\rho}],
+\end{aligned}
+\label{eq:nrc-general}
+\end{equation}
+where $\mathcal R$ is any smooth correction whose energy expansion starts at third order. In a uniform state, all Fourier components $u_q$ at nonzero wave vectors vanish, and the functional reduces to the LDA.
+
+Let $\rho_i=r+\eta_i$. For $q\ne0$, we have $u_q=h'(r)\eta_q+O(\|\boldsymbol{\eta}\|^2)$, so that in $|u_q|^2$ the factor $[h'(r)]^2$ cancels the corresponding factor in the denominator of Eq.~\eqref{eq:nrc-general}. As long as the nonlocal correction kernel $W(q;r)=\Delta K(q;r)/[h'(r)]^2$ is continuous in $r$, changes in the reference density do not affect the second-order energy. We thus obtain
+\begin{equation}
+K_{\mathrm{NRC}}(q;r)
+=K(0;r)+\Delta K(q;r)=K(q;r).
+\label{eq:match}
+\end{equation}
+
+This relation holds for all $q$, including zero. Thus, an NRC functional constructed from the exact equation of state and static response function of the uniform chain gives the exact first-order density change induced by any weak field modulation.
+
+Requiring the functional to reproduce the exact static response function leaves some freedom in the choice of $h$ and $r_*$. We choose both quantities according to the symmetries of each model and set $\mathcal R=0$.
+
+In the TFIM, reversing the sign of $\rho_i$ independently at any site leaves the internal energy functional unchanged~\prbcite{mao_testing_2021}. We therefore use the squared density $u_i=\rho_i^2$ and the root-mean-square density $r_*=(L^{-1}\sum_i\rho_i^2)^{1/2}$. For $r_*>0$, the corrected functional is
+\begin{equation}
+F_{\mathrm{NRC}}^{\mathrm{I}}=F_{\mathrm{LDA}}^{\mathrm{I}}
++\frac{1}{8Lr_*^2}\sum_{q\ne0}
+\Delta K_{\mathrm{I}}(q;r_*)|u_q|^2.
+\label{eq:nrcising}
+\end{equation}
+
+In the Potts chain, the transverse-field operator has eigenvalues $1,-1/2,-1/2$, so no unitary transformation can reverse its sign. We use the density itself and its spatial mean $\bar\rho=L^{-1}\sum_i\rho_i$, which gives
+\begin{equation}
+F_{\mathrm{NRC}}^{\mathrm{P}}=F_{\mathrm{LDA}}^{\mathrm{P}}
++\frac{1}{2L}\sum_{q\ne0}
+\Delta K_{\mathrm{P}}(q;\bar\rho)|\rho_q|^2.
+\label{eq:nrcpotts}
+\end{equation}
+
+To examine how the coupling strength between sites varies with distance, we take the inverse Fourier transform of the stiffness,
+\begin{equation}
+K_{ij}(r)=\frac{1}{L}\sum_q e^{iq(i-j)}K(q;r).
+\label{eq:realspace}
+\end{equation}
+
+The LDA contributes only the diagonal term $K(0;r)\delta_{ij}$ to the stiffness matrix. The off-diagonal elements thus come entirely from the nonlocal response correction. In the thermodynamic limit, the inverse Fourier transforms of the nonanalytic terms in Eq.~\eqref{eq:critical} give the asymptotic behavior of the critical stiffness matrix elements at large site separations $\ell=|i-j|$,
+\begin{equation}
+K_{ij}^{\mathrm{I}}(r_c)\sim-\frac{\pi}{2\ell\log^2\ell},
+\qquad
+K_{ij}^{\mathrm{P}}(r_c)\sim-\frac{C_{\mathrm{P}}}{\ell^{7/5}},
+\label{eq:tails}
+\end{equation}
+where $C_{\mathrm{P}}>0$. At criticality, the long-range couplings in both models decay slowly with distance. The coupling between any two distant sites is weak, yet many such couplings can make a large combined contribution to the stiffness. In the numerical experiments below, we progressively shorten the range of the functional at fixed uniform stiffness to examine how long-range couplings affect the accuracy of density predictions.
+
+\subsection{Second-order response and residual error}\label{sec:secondorder}
+
+Different forms of the NRC functional can restore the exact linear response yet predict different higher-order changes in the density. Given the static response function at each background field, which parts of the second-order density change can we determine?
+
+Consider an external field $g_i=g+\lambda v_i$ on a finite periodic chain. Keeping the spatial profile $\boldsymbol v$ fixed, we expand the density in powers of the modulation amplitude $\lambda$,
+\begin{equation}
+\boldsymbol{\rho}=r\mathbf{1}+\lambda\boldsymbol{a}+\lambda^2\boldsymbol{b}+O(\lambda^3),
+\qquad \boldsymbol{a}=\chi\boldsymbol{v}.
+\label{eq:response}
+\end{equation}
+
+Here $a_i$ and $b_i$ are the first- and second-order coefficients in the density expansion, respectively. The corresponding first- and second-order density changes are $\lambda a_i$ and $\lambda^2 b_i$ at site $i$. If an approximate functional gives the correct density in the uniform background field, the density error after applying the modulation is
+\begin{equation}
+\boldsymbol{\rho}_{\mathrm{app}}-\boldsymbol{\rho}
+=\lambda(\chi_{\mathrm{app}}-\chi)\boldsymbol{v}+O(\lambda^2).
+\label{eq:error}
+\end{equation}
+
+By Eq.~\eqref{eq:match}, the first-order density error of NRC vanishes for any modulation profile. Thus, given the exact equation of state and static response function of the uniform chain, the density error at fixed ring length $L$ and background field $g$ is $O(\lambda^2)$.
+
+To identify the source of the residual error, we substitute Eq.~\eqref{eq:response} into Eq.~\eqref{eq:euler} and retain terms through second order in $\lambda$.
+Defining the third derivatives of the functional at uniform density by $T_{ijk}=\partial^3F/\partial\rho_i\partial\rho_j\partial\rho_k$, we obtain
+\begin{equation}
+b_i=-\frac12\sum_{jkl}\chi_{ij}T_{jkl}a_k a_l.
+\label{eq:nonlinear}
+\end{equation}
+
+The stiffness matrix at a single uniform density does not determine all the third derivatives $T_{ijk}$ of the functional. However, knowing how the static response function varies with the uniform background field suffices to determine the second-order change in the mean density of the chain.
+
+To distinguish changes in the mean density from the redistribution of density among sites, we decompose $b_i$ into a uniform component $\bar b=L^{-1}\sum_i b_i$ and a nonuniform component $b_{i,\perp}=b_i-\bar b$. The root-mean-square values of the second-order coefficient $b_i$ and its nonuniform component $b_{i,\perp}$ over all sites are, respectively,
+\begin{equation}
+R_2=\operatorname{rms}_i b_i,
+\qquad
+R_{2,\perp}=\operatorname{rms}_i(b_{i,\perp}).
+\label{eq:r2}
+\end{equation}
+
+Let $E(g,\lambda)$ denote the ground-state energy in the modulated field. The static response to a given field profile $\boldsymbol v$ is
+\begin{equation}
+\chi_v(g)
+=\frac{\boldsymbol{v}^{\mathsf{T}}\chi(g)\boldsymbol{v}}{L}
+=-\frac{1}{L}
+\left.\frac{\partial^2 E(g,\lambda)}{\partial\lambda^2}
+\right|_{\lambda=0}.
+\label{eq:projected}
+\end{equation}
+
+The mean density, in turn, is $\bar\rho=-L^{-1}\partial_g E$. If the ground-state energy $E(g,\lambda)$ is sufficiently smooth in $g$ and $\lambda$, we can interchange the order of $\partial_g$ and $\partial_\lambda^2$. Using $\bar b=\tfrac12\partial_\lambda^2\bar\rho|_{\lambda=0}$ and the orthogonality of the uniform and nonuniform components, we obtain
+\begin{equation}
+\bar b=\frac12\frac{d\chi_v}{dg},
+\qquad
+R_2^2=\frac14\left(\frac{d\chi_v}{dg}\right)^2
++R_{2,\perp}^2.
+\label{eq:slope}
+\end{equation}
+
+Equation~\eqref{eq:slope} holds for the exact functional and for approximate functionals that satisfy the smoothness condition. Matching $\chi_v$ at a single field strength does not ensure that its slope is correct. NRC reproduces $\chi_v(g)$ exactly throughout the range of uniform fields considered and therefore also gives its exact derivative with respect to the background field. Hence
+\begin{equation}
+\bar b^{\mathrm{NRC}}=\bar b,
+\qquad
+b_i^{\mathrm{NRC}}-b_i
+=b_{i,\perp}^{\mathrm{NRC}}-b_{i,\perp}.
+\label{eq:uniform-cancellation}
+\end{equation}
+
+However large the second-order change in the mean density, it cancels exactly when we calculate the NRC prediction error. The residual second-order density error comes entirely from the error in predicting the nonuniform component $b_{i,\perp}$.
+
+\section{Numerical results}\label{sec:numerics}
+
+We apply a nonuniform external field $g_i=g+\lambda v_i$ to a finite periodic chain. We construct the NRC functional and compare its self-consistent density $\rho_i^{\mathrm{app}}$ with the benchmark density $\rho_i$ obtained by solving the spin model directly. We define the absolute and relative density errors as
+\begin{equation}
+d=\operatorname{rms}_i(\rho_i^{\mathrm{app}}-\rho_i),\qquad
+\epsilon=\frac{d}{\operatorname{rms}_i(\rho_i-r(g))},
+\label{eq:errors}
+\end{equation}
+where $r(g)$ is the uniform density for the same ring length. This definition of the relative density error facilitates comparisons of prediction accuracy across background fields and modulation amplitudes.
+
+In the first three experiments, we use $L=64,128,256$ for the Ising chain and $L=12,14,16$ for the Potts chain. We calculate the equation of state and static response function of the uniform chain as described in Sec.~\ref{sec:a} of the Supplemental Material. In nonuniform fields, we obtain the benchmark densities by singular value decomposition for the Ising chain and by exact diagonalization with all momentum sectors retained for the Potts chain.
+
+As shown in Fig.~\ref{fig:nrc}, we start from the LDA density $\rho_i^{(0)}=r(g_i)$ and minimize the total energy $\mathcal E=F_{\mathrm{NRC}}-\sum_i g_i\rho_i$ using L-BFGS-B. At each density update, we also update the reference density $r_*$ and the nonlocal correction kernel $W(q;r_*)$. Near the minimum, we refine the solution by solving the Euler equations $s_i=\partial\mathcal E/\partial\rho_i=0$. In the first three experiments, the maximum absolute residual $\max_i|s_i|$ of every NRC solution was below $2\times10^{-14}$. The full variational equations and the interpolation and solution methods are given in Sec.~\ref{sec:c} of the Supplemental Material.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.88\columnwidth]{figures/fig-2-nrc.pdf}
+\caption{\label{fig:nrc}Self-consistent calculation of the NRC density. Here $n$ is the iteration number and $\varepsilon_{\mathrm{tol}}$ is the convergence tolerance for the Euler equation residuals.}
+\end{figure}
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/accuracy.pdf}
+\caption{\label{fig:accuracy}Errors in the predicted density induced by the two-mode field of Eq.~\eqref{eq:mixed}. (a), (b) Absolute errors at $g=0.92$. The numbers in parentheses are the slopes of log-log fits to the four smallest amplitudes. R1 and R2 in (b) are short-range Potts functionals fitted to the stiffness. (c), (d) Relative errors at $\lambda=5\times10^{-4}$ for NRC truncated at different ranges without refitting, the prediction retaining only the first-order density change, and full NRC. Shading marks the critical field $g_c=1$.}
+\end{figure*}
+
+\subsection{Weak-field error scaling}
+
+Equation~\eqref{eq:error} predicts that, at fixed background field and modulation profile, an error in the first-order density change for that profile gives a leading absolute density error proportional to $\lambda$. For NRC, the error is $O(\lambda^2)$. To test this prediction, we assume $d\simeq A\lambda^p$ in the weak-field regime and perform a linear fit on a log-log scale,
+\begin{equation}
+\log d=c+p\log\lambda.
+\label{eq:log-fit}
+\end{equation}
+
+The slope $p$ is the error scaling exponent. To test whether a functional can accurately predict density-wave amplitudes at two wavelengths simultaneously, we superpose the first and third harmonics to form a two-mode field. With $t_i=2\pi i/L$, the profile before normalization is
+\begin{equation}
+v_i^{\mathrm{mix}}=\cos(t_i+0.25)+0.62\sin(3t_i-0.4).
+\label{eq:mixed}
+\end{equation}
+
+We subtract the spatial mean of the modulation profile and then normalize it to $\max_i|v_i|=1$. Thus $g$ is the spatial mean of the external field and $\lambda$ is its maximum absolute deviation from that mean.
+
+For the Ising chain, we compare NRC with the LDA and the nearest-neighbor GGA of Eq.~\eqref{eq:gga}. For the Potts chain, in addition to the LDA, we use Eq.~\eqref{eq:range} to construct two short-range functionals, R1 and R2, with ranges $R=1$ and $R=2$, respectively. They take the form
+\begin{equation}
+\begin{aligned}
+F_R[\boldsymbol{\rho}]={}&F_{\mathrm{LDA}}[\boldsymbol{\rho}]\\
+&+\frac12\sum_i\sum_{\ell=1}^{R}
+b_\ell\!\left(\frac{\rho_i+\rho_{i+\ell}}{2}\right)
+(\rho_i-\rho_{i+\ell})^2.
+\end{aligned}
+\label{eq:short-range}
+\end{equation}
+
+Using Eq.~\eqref{eq:range}, we fit $K_R(q;r)$ to the exact stiffness by minimizing the sum of squared relative errors. The resulting fit for the coupling coefficients in Eq.~\eqref{eq:short-range}, $b_\ell(r)$, is independent of the particular external field applied.
+
+We choose background fields $g=0.92$ and $1.08$ on opposite sides of the critical field. At each field, we apply the first harmonic $\cos(t_i+0.25)$ and the two-mode modulation of Eq.~\eqref{eq:mixed} separately. For each profile, we halve the modulation amplitude $\lambda$ seven times in succession, starting at $0.008$. We determine the error scaling exponent $p$ from a linear fit on a log-log scale using the four smallest amplitudes.
+
+Panels (a) and (b) of Fig.~\ref{fig:accuracy} show the results for the two-mode field at $g=0.92$. In both models, the density errors of the LDA and the short-range functionals are approximately proportional to $\lambda$, whereas the NRC error is approximately proportional to $\lambda^2$. Varying the ring length, background field, and modulation profile gives 12 cases per model, all of which follow the same pattern. The fitted NRC exponents differ from 2 by less than $8\times10^{-5}$ for the Ising chain and $5\times10^{-4}$ for the Potts chain. For all local and short-range functionals, the fitted exponents differ from 1 by less than $7\times10^{-5}$.
+
+All 24 results agree with Eq.~\eqref{eq:error}. The local and short-range functionals tested retain a first-order density error, whereas the residual NRC error begins at second order.
+
+\subsection{Role of long-range couplings near criticality}\label{sec:spatial}
+
+To isolate the effect of long-range couplings on density predictions, we start from the full NRC functional and progressively shorten its range while keeping the uniform stiffness fixed. From Eq.~\eqref{eq:realspace} we obtain the real-space stiffness matrix $K_{ij}(r)$. The shortest distance between two sites on the ring is $d_\ell=\min(\ell,L-\ell)$, where $\ell$ is the difference between their site indices.
+
+Following the definition of range in Sec.~\ref{sec:range}, we retain only off-diagonal elements with $0<d_\ell\le R$. By Eq.~\eqref{eq:range}, the truncated stiffness correction can be written as
+\begin{equation}
+\Delta K_R(q;r)
+=\sum_{0<d_\ell\le R}K_{i+\ell,i}(r)
+\bigl[\cos(q\ell)-1\bigr].
+\label{eq:truncation}
+\end{equation}
+
+This truncation preserves $\Delta K_R(0;r)=0$ and hence leaves the uniform equation of state and the static response function at zero wave vector, $\chi(0;g)$, unchanged. At each reference density, we replace the full nonlocal correction kernel with $W_R(q;r_*)=\frac{\Delta K_R(q;r_*)}{[h'(r_*)]^2}$ and solve for the density self-consistently. We take the retained off-diagonal elements and their density derivatives directly from full NRC without refitting.
+
+To separate the effects of long-range couplings and higher-order terms on the accuracy of density predictions, we retain all couplings and truncate the density expansion at first order. This gives
+\begin{equation}
+\boldsymbol{\rho}_{\mathrm{quad}}
+=r\mathbf{1}+\lambda\chi\boldsymbol{v},
+\label{eq:quad}
+\end{equation}
+where $r=r(g)$. Equation~\eqref{eq:quad} and full NRC give the same first-order density change. Their predictions differ through terms of second and higher order in the density expansion.
+
+We fix the amplitude of the two-mode modulation in Eq.~\eqref{eq:mixed} at $\lambda=5\times10^{-4}$ and use background fields $g=0.60,0.92,1,1.08,1.40$. We truncate the range at $R=1,2,4,8$ for the Ising chain and $R=1,3,4$ for the Potts chain.
+
+Figure~\ref{fig:accuracy}(c) shows the prediction errors for the 256-site Ising ring at different background fields. At $g=0.60$, retaining only couplings within eight lattice spacings reduces the relative error to $0.000040\%$. At the critical field $g=1$, however, extending the range from $R=4$ to $R=8$ reduces the relative error only from $37.24\%$ to $35.35\%$. We observe similar behavior on the 16-site Potts ring [Fig.~\ref{fig:accuracy}(d)]. This contrast agrees with the analysis in Sec.~\ref{sec:range}. Away from criticality, finite-range couplings can approximate the long-wavelength stiffness well. At criticality, extending the coupling range by a few lattice spacings still fails to capture the wave-vector dependence of the stiffness accurately.
+
+How much does restoring all long-range couplings in NRC improve accuracy at criticality? Retaining all couplings and computing the density to first order using Eq.~\eqref{eq:quad} reduces the relative errors at $g=1$ to $0.0302\%$ for the Ising chain and $0.0354\%$ for the Potts chain. These errors are about three orders of magnitude smaller than those for the finite-range truncations. Solving the full NRC functional self-consistently further reduces the errors to $0.0149\%$ and $0.00794\%$, respectively.
+
+As Eq.~\eqref{eq:tails} indicates, the long-range couplings are weak but decay slowly with distance, so their combined contribution to the long-wavelength stiffness is large. For the weak modulation considered here at the critical field, restoring the exact long-wavelength stiffness removes most of the density error. Including density changes of second and higher order reduces the error further.
+
+\begin{table}[!tbp]
+\caption{\label{tab:fields}Median relative density error $\epsilon$ in percent. The alternatives to NRC are LDA and GGA for the Ising chain and LDA, R1, and R2 for the Potts chain. The ``Best alternative'' columns give the median of the minimum errors obtained by these functionals for each field configuration. The count $n$ gives the number of configurations for which the NRC error is strictly below this minimum. There are 45 configurations per profile and 225 per model.}
+\begin{ruledtabular}
+\setlength{\tabcolsep}{1.4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr rrr}
+ & \multicolumn{3}{c}{TFIM} & \multicolumn{3}{c}{Potts}\\
+\cline{2-4}\cline{5-7}\noalign{\vskip 3pt}
+Profile & {\footnotesize\shortstack[r]{Best\\alternative}} & NRC & $n$ & {\footnotesize\shortstack[r]{Best\\alternative}} & NRC & $n$\\\hline
+First harmonic & 0.832 & 0.0667 & 43 & 23.53 & 0.214 & 40\\
+Third harmonic & 4.664 & 0.157 & 45 & 4.96 & 0.187 & 37\\
+Mixed & 2.582 & 0.135 & 44 & 22.24 & 0.294 & 39\\
+Packet & 0.781 & 0.124 & 44 & 21.21 & 0.300 & 39\\
+Step & 4.224 & 0.0826 & 44 & 23.30 & 0.158 & 40\\
+\hline
+All & 2.582 & 0.113 & 220 & 13.31 & 0.228 & 195\\
+\end{tabular*}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Density predictions at finite amplitudes}
+
+As the modulation amplitude increases, the contributions of second- and higher-order terms in the density expansion become more apparent. How much can the two NRC functionals chosen in Eqs.~\eqref{eq:nrcising} and \eqref{eq:nrcpotts} still improve density predictions?
+
+In addition to varying the modulation amplitude, we consider fields with different spatial profiles. The first harmonic and the two-mode field used in the preceding two sections contain only one or two wavelengths. A step field is constant on each half of the ring, yet describing the abrupt changes at the boundaries requires components at many wave vectors. We choose modulations of equal magnitude and opposite sign on the two halves. In addition to this step field, we examine the third harmonic $\cos(3t_i-0.4)$ and a smooth wave packet localized in one region of the ring. Before subtracting the spatial mean and normalizing the profile, we take the wave packet to be
+\begin{equation}
+v_i^{\mathrm{pkt}}=\exp\!\left[-\frac{2\sin^2[\pi(i/L-0.35)]}{(0.2\pi)^2}\right].
+\label{eq:packet}
+\end{equation}
+
+We increase the modulation amplitude to $\lambda=0.005,\allowbreak 0.02,\allowbreak 0.06$. Together with the five background fields in Sec.~\ref{sec:spatial} and the three ring lengths for each model, these amplitudes give 45 combinations of background field, modulation amplitude, and ring length per profile. We refer to each parameter combination together with its profile as a field configuration. The most accurate local or short-range functional depends on the external field, so for each configuration we use the one with the smallest relative error for comparison. In Table~\ref{tab:fields}, $n$ counts a configuration only if NRC outperforms every alternative in the same field.
+
+Table~\ref{tab:fields} shows that in both models, NRC gives a lower median relative error than the best alternative for all five profiles. For the step field, for example, the median error falls from $4.224\%$ to $0.0826\%$ in the Ising chain and from $23.30\%$ to $0.158\%$ in the Potts chain. The improvement observed for sinusoidal modulations thus persists for fields containing many wavelengths.
+
+The individual field configurations reveal different limitations of NRC in the two models. For the Ising chain, the median relative error over all 225 configurations falls from $2.582\%$ to $0.113\%$, with NRC giving the smallest error in 220 configurations. In the remaining 5 configurations, all at $g=1$ and $\lambda=0.06$, the GGA is more accurate. Thus, as the modulation amplitude increases near the critical field, the accuracy of the predicted first-order density change alone no longer tells us which functional gives the most accurate density.
+
+For the Potts chain, the overall median error falls from $13.31\%$ to $0.228\%$. NRC outperforms the LDA in all 225 configurations and gives the smallest error in 195 of them. In the remaining 30 configurations, all at $g=0.60$, R2 gives the smallest error. This agrees with the observation in the preceding section. At this background field, the weak-field error on the 16-site Potts ring was only $0.0186\%$ even after directly truncating the couplings beyond four lattice spacings.
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=\textwidth,trim=0 136bp 0 0,clip]{figures/critical.pdf}
+\caption{\label{fig:critical}Static response and second-order coefficients as functions of the background field under the two-mode modulation of Eq.~\eqref{eq:mixed}. (a), (b) Static response $\chi_v$. (c), (d) Root-mean-square values of the second-order coefficient $b_i$ (denoted by $R_2$) and its nonuniform component $b_{i,\perp}$ (denoted by $R_{2,\perp}$), together with the second-order coefficient $C_2$ of the absolute NRC density error. Each curve in the lower panels is normalized by its own value at $g_c=1$. Dashed lines mark $g_c$ and a ratio of 1.}
+\end{figure*}
+
+NRC reduces the median relative error more in the Potts chain. This is qualitatively consistent with the analysis in Sec.~\ref{sec:range}. In the critical crossover regime, the stiffness correction in the Potts chain is of the same order as the uniform stiffness. In the Ising chain, an additional logarithmic factor suppresses the correction relative to the uniform stiffness, so the improvement from NRC is less pronounced.
+
+\subsection{Critical suppression and finite-size scaling}\label{sec:discovery}
+
+Once NRC eliminates the first-order density error, how does the residual second-order error vary with the background field? By Eq.~\eqref{eq:slope}, the contribution of the uniform component to $R_2^2$ is $\bar b^2=\tfrac14(d\chi_v/dg)^2$. On a finite ring, if $\chi_v$ varies smoothly with the background field, its derivative vanishes at the peak, and so does $\bar b$. The second-order density change then comes entirely from the nonuniform component. On either side of the peak, where $\chi_v$ varies rapidly with $g$, the uniform component may dominate.
+
+From Eqs.~\eqref{eq:uniform-cancellation} and \eqref{eq:errors}, the second-order coefficient of the absolute NRC density error is
+\begin{equation}
+\begin{aligned}
+C_2(g,L)
+&=\lim_{\lambda\to0}\frac{d_{\mathrm{NRC}}}{\lambda^2}\\
+&=\operatorname{rms}_i\!\left(b_i^{\mathrm{NRC}}-b_i\right)\\
+&=\operatorname{rms}_i\!\left(b_{i,\perp}^{\mathrm{NRC}}-b_{i,\perp}\right).
+\end{aligned}
+\label{eq:c2}
+\end{equation}
+
+Thus, $R_{2,\perp}$ measures the magnitude of the nonuniform component $b_{i,\perp}$, while $C_2$ measures the error in the NRC prediction of this component. Comparing $R_2$ and $R_{2,\perp}$ also reveals the contribution of the uniform component.
+
+For the Ising chain, we calculate the second-order coefficient $b_i$ in the density expansion directly by matrix polar decomposition. For Potts rings with $L=24$ to 128, we use the density matrix renormalization group (DMRG) with periodic boundary conditions and bond dimensions of 96--192~\prbcite{white1992}. We then compute second differences from the densities at positive, negative, and zero modulation amplitudes and extrapolate the results. We obtain the NRC coefficient $b_i^{\mathrm{NRC}}$ by solving the variational equations order by order. Details are given in Sec.~\ref{sec:d} of the Supplemental Material.
+
+Figure~\ref{fig:critical} shows that under the two-mode field, $\chi_v$ has a smooth peak near criticality in both chains. The root-mean-square value of the second-order coefficient, $R_2$, has a maximum on each side of this peak. On the 256-site Ising ring, these maxima occur at $g=0.98821$ and $1.01077$. At these maxima, the contribution of $\bar b^2$ to $R_2^2$ is approximately $96\%$ and $93\%$, respectively. On the 64-site Potts ring, the corresponding fraction is about $97\%$ at both peaks. Thus, the uniform component accounts for most of the second-order density change at both peaks.
+
+After subtracting the second-order change in the mean density, do we still see suppression of the nonuniform component near criticality? For comparison, we divide each curve in panels (c) and (d) of Fig.~\ref{fig:critical} by its value at $g_c$. We take the ratio of the smaller of the two peak heights to the value of the same quantity at the critical field. On the 256-site Ising ring, the ratio for $R_2$ is 4.26. After removal of the uniform component, the ratio for $R_{2,\perp}$ drops to 2.14. On the 64-site Potts ring, the corresponding ratio falls from 3.77 to 2.04. The uniform component thus accentuates the two peaks, while the nonuniform component itself is also suppressed near criticality.
+
+In the Potts chain, the ratio of the smaller peak height of $R_2$ to $R_2(g_c)$ increases as the ring length grows. At $L=24$ the ratio is 1.12, and at $L=128$ it reaches 8.38. Thus, larger rings exhibit stronger suppression near criticality. As the ring length increases, the two peak positions $g_-<g_c<g_+$ approach the critical field. A natural conjecture is that the peaks occur at fields where the correlation length is comparable to the ring length. If so, the relation $\xi\propto|g-g_c|^{-\nu}$ implies~\prbcite{fisher1972}
+\begin{equation}
+|g_\pm-g_c|\sim A_\pm L^{-1/\nu}.
+\label{eq:scaling}
+\end{equation}
+
+To test the scaling relation in Eq.~\eqref{eq:scaling}, we examine the peak positions of $R_2$ and $C_2$ separately. We fit the distances of the two peaks from the critical field and the peak separation $W=g_+-g_-$ to $AL^{-p}$ with equal weights on a log-log scale. As Table~\ref{tab:fits} shows, all three scaling exponents for $R_2$ in the Ising chain agree closely with the theoretical value $1/\nu=1$. The exponents for $C_2$ are also close to this value. For Potts rings with $L=32$ to 128, the two exponents for $R_2$, $p_-$ and $p_+$, still differ, but the peak separation exponent $p_W=1.209$ agrees well with the theoretical value $1/\nu=6/5$. Over the same range of ring lengths, the two exponents for $C_2$, $p_-$ and $p_+$, agree closely with each other. The peak separation exponent of 1.251 is also close to the theoretical prediction. These results lend some support to the conjecture that the peak separation decreases as $L^{-1/\nu}$.
+
+\begin{table}[!tbp]
+\caption{\label{tab:fits}Effective scaling exponents for the distances $1-g_-$ and $g_+-1$ of the left and right peaks from the critical field and for the peak separation $W$. We denote these exponents by $p_-$, $p_+$, and $p_W$, respectively. The fits use 13 ring lengths for the Ising chain and 8 for the Potts DMRG calculations. Each exponent applies to the range of ring lengths listed in the table.}
+\begin{ruledtabular}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr}
+Model & Observable & $L$ & $p_-$ & $p_+$ & $p_W$\\\hline
+TFIM & $R_2$ & 256--32768 & 1.007 & 0.991 & 0.999\\
+TFIM & $C_2$ & 256--32768 & 1.036 & 1.022 & 1.029\\
+Potts DMRG & $R_2$ & 32--128 & 1.306 & 1.088 & 1.209\\
+Potts DMRG & $C_2$ & 32--128 & 1.254 & 1.249 & 1.251\\
+\end{tabular*}
+\end{ruledtabular}
+\end{table}
+
+\section{Conclusions}
+
+We examined how quantum criticality constrains the range of density functionals in the transverse-field Ising chain and the three-state quantum Potts chain. We used the static response function of the uniform chain to construct a nonlocal response correction (NRC) functional.
+
+Although exchange interactions in both models are confined to nearest neighbors, both exact density functionals require long-range couplings at criticality. Our analysis explains why functionals of fixed finite range fail at the critical point in both models. Their stiffness is analytic and cannot reproduce the nonanalytic behavior of the exact critical stiffness. To restore the missing nonlocal density information, we introduced the stiffness correction $\Delta K(q;r)=K(q;r)-K(0;r)$. NRC preserves the exact uniform equation of state and restores the exact stiffness at every wave vector. In all 24 weak-field numerical experiments, NRC eliminated the first-order error in the predicted density.
+
+By truncating the nonlocal correction kernel, we tested how long-range couplings affect density predictions near criticality. For a two-mode field with $g=1$ and $\lambda=5\times10^{-4}$, restoring long-range couplings reduced the relative error on the 256-site Ising ring from $37.24\%$ to $0.0149\%$ and on the 16-site Potts ring from $31.30\%$ to $0.00794\%$. Even at first order, restoring long-range couplings eliminated most of the density error. These results indicate that an accurate description of the critical long-wavelength stiffness is key to improving density predictions in the critical regime. At finite modulation amplitudes, we examined 225 field configurations per model. NRC gave the smallest error in 220 Ising configurations and 195 Potts configurations.
+
+We further showed that by reproducing the static response function $\chi_v(g)$ exactly, NRC also gives the exact second-order coefficient of the mean density, $\bar b=\tfrac12\,d\chi_v/dg$. The residual second-order density error therefore comes entirely from the nonuniform component. Under the two-mode field, $\chi_v$ peaks near the critical field in both models. The second-order density response has two peaks, one on either side of this maximum, and the uniform component accounts for most of the response at both peaks. After we subtract the uniform component, both the nonuniform second-order response and the error in its NRC prediction remain suppressed near the critical field. The suppression is more pronounced for the prediction error. These results suggest that quantum criticality may also constrain how density functionals describe higher-order density responses.
+
+The static response function of the uniform chain provides a basis for constructing nonlocal density functionals and for identifying when approximate functionals fail near criticality and where their errors originate. Future work could examine how quantum criticality constrains higher-order changes in the density and whether these constraints can help reduce the residual density error while preserving the exact linear response.
+
+% Finish the conclusions before the dedicated bibliography page.
+\onecolumngrid
+\clearpage
+\twocolumngrid
+\renewcommand{\bibpreamble}{\interlinepenalty=10000\relax}
+\setlength{\bibsep}{3pt}
+\bibliography{references}
+
+\onecolumngrid
+\clearpage
+\section*{Supplemental Material}
+\twocolumngrid
+\linespread{0.965}\selectfont
+\setcounter{subsection}{0}
+\makeatletter
+\renewcommand{\p@subsection}{}
+\makeatother
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\numberwithin{equation}{subsection}
+\renewcommand{\theequation}{\thesubsection\arabic{equation}}
+\renewcommand{\theHsubsection}{supp.\Alph{subsection}}
+\renewcommand{\theHequation}{supp.\Alph{subsection}.\arabic{equation}}
+
+\subsection{Static response of the spin chains}\label{sec:a}
+
+Constructing the NRC functional in the main text requires the equation of state and the static response function $\chi(q;g)$ of the uniform chain. Following the notation of Sec.~\ref{sec:theory} in the main text, we consider a uniform field $g$ applied to a periodic chain of $L$ sites. We assume a nondegenerate ground state $|0\rangle$ with energy $E_0$. Defining $O_q=\sum_j e^{-iqj}O_j$ for $q=2\pi n/L$, we have
+\begin{equation}
+\begin{gathered}
+e(g)=E_0/L,\qquad
+r(g)=-e'(g)=\langle0|O_{q=0}|0\rangle/L,\\
+f_{\mathrm{hom}}(r)=e(g)+gr.
+\end{gathered}
+\label{eq:A1}
+\end{equation}
+
+Let $Q=I-|0\rangle\langle0|$ and $G=Q(H-E_0)^{-1}_{\perp}Q$, where the inverse is taken only on the subspace orthogonal to the ground state. Differentiating the ground-state eigenvalue equation with respect to the local field $g_j$ gives $Q|\partial_{g_j}0\rangle=GO_j|0\rangle$. Translation and inversion symmetry yield the following expressions for the elements of the static response matrix and their Fourier transform~\prbcite{kubo1957}
+\begin{equation}
+\begin{aligned}
+\chi_{ij}&=2\operatorname{Re}\langle0|O_i G O_j|0\rangle,\\
+\chi(q;g)&=\frac{2}{L}\langle0|O_{-q}G O_q|0\rangle\\
+&=\frac{2}{L}\sum_{n>0}
+\frac{|\langle n|O_q|0\rangle|^2}{E_n-E_0}.
+\end{aligned}
+\label{eq:A2}
+\end{equation}
+
+In the even-parity ground state of the TFIM at positive transverse field, the Jordan--Wigner fermions obey antiperiodic boundary conditions. The allowed wave vectors are $k=(2m+1)\pi/L$~\prbcite{pfeuty1970}. We define
+\begin{equation}
+\begin{gathered}
+A_k=g-\cos k,\qquad B_k=\sin k,\qquad
+D_k=\sqrt{A_k^2+B_k^2},\\
+(\cos\theta_k,\sin\theta_k)=(A_k,B_k)/D_k.
+\end{gathered}
+\label{eq:A3}
+\end{equation}
+
+The Bogoliubov transformation gives a quasiparticle excitation energy of $2D_k$. From the ground-state energy and its derivatives with respect to the field, we obtain
+\begin{equation}
+\begin{gathered}
+e_{\mathrm I,L}=-\frac1L\sum_k D_k,\qquad
+r_{\mathrm I,L}=\frac1L\sum_k\frac{A_k}{D_k},\\
+\chi_{\mathrm I,L}(0;g)=\frac1L\sum_k\frac{B_k^2}{D_k^3}.
+\end{gathered}
+\label{eq:A4}
+\end{equation}
+
+When the density operator $\sigma_j^x=1-2c_j^\dagger c_j$ acts on the ground state, the only excited states it generates are two-quasiparticle states. For a pair with wave vectors $k$ and $-k-q$, the squared modulus of the matrix element of $O_q$ is $4\sin^2[(\theta_k+\theta_{k+q})/2]$. Accounting for the fact that the sum over all $k$ counts each pair twice, we reduce Eq.~\eqref{eq:A2} to
+\begin{equation}
+\chi_{\mathrm I,L}(q;g)=\frac1L\sum_k
+\frac{1-(A_kA_{k+q}-B_kB_{k+q})/(D_kD_{k+q})}
+{D_k+D_{k+q}}.
+\label{eq:A5}
+\end{equation}
+
+At $q=0$, Eq.~\eqref{eq:A5} reproduces the result in Eq.~\eqref{eq:A4} for $\chi_{\mathrm I,L}(0;g)$.
+
+For the three-state Potts chain, we perform exact diagonalization (ED) in the zero-charge sector with even charge-conjugation parity. The ground state gives the uniform equation of state through Eq.~\eqref{eq:A1}. To avoid the sum over excited states in Eq.~\eqref{eq:A2}, we solve the following linear equation in the momentum sector containing $O_q|0\rangle$,
+\begin{equation}
+\begin{aligned}
+(H-E_0+|0\rangle\langle0|)|x_q\rangle
+&=QO_q|0\rangle,\\
+\chi_{\mathrm P,L}(q;g)
+&=\frac{2}{L}\operatorname{Re}
+\langle0|O_{-q}|x_q\rangle.
+\end{aligned}
+\label{eq:A6}
+\end{equation}
+
+The ground-state projector on the left ensures a unique solution. At $q=0$, the projector $Q$ on the right removes the ground-state component $Lr|0\rangle$. For $q\ne0$, translational symmetry ensures that $O_q|0\rangle$ is already orthogonal to the ground state. We can thus evaluate $\chi_{\mathrm P,L}(q;g)$ directly without computing the individual excited states.
+
+\subsection{Critical scaling of the stiffness}\label{sec:b}
+
+The analysis of finite-range functionals in Sec.~\ref{sec:range} of the main text uses two results for each model. We first derive the long-wavelength stiffness at criticality and then determine how the stiffness correction scales near the critical point.
+
+In the thermodynamic limit, we replace the sum in Eq.~\eqref{eq:A5}, $L^{-1}\sum_k$, by the integral $\int_{-\pi}^{\pi}dk/(2\pi)$. At the Ising critical point $g=1$, the low-energy dispersion satisfies $D_k\simeq |k|$. In the interval $|q|\ll |k|\ll1$, the integrand approaches $1/|k|$. Adding the contributions from both sides of the gapless point gives
+\begin{equation*}
+\chi_{\mathrm I}(q;1)
+=\frac{1}{\pi}\log(\Lambda/|q|)+O(1),
+\end{equation*}
+where $\Lambda$ is a microscopic wave-vector scale.
+
+The different long-wavelength divergences of the two static response functions follow from the scaling of density correlations. At criticality, the connected correlation function of the density operator has the long-distance form~\prbcite{sondhi_continuous_1997,zou_conformal_2020,lencses_excited_2014}
+\begin{equation}
+\langle O(x,\tau)O(0,0)\rangle_c
+\sim \frac{A}{(x^2+c^2\tau^2)^{x_\varepsilon}},
+\label{eq:correlator}
+\end{equation}
+where $\tau$ is imaginary time, $c$ is the excitation velocity, and $x_\varepsilon$ is the scaling dimension of the energy density.
+
+Fourier transformation of the connected correlation function in space followed by integration over imaginary time gives $\chi(q;1)$. Oscillations of the Fourier factor effectively cut off contributions from distances beyond $1/|q|$. The singular part of $\chi(q;1)$ is therefore proportional to the radial integral $\int_a^{1/|q|}du\,u^{1-2x_\varepsilon}$, where $u=\sqrt{x^2+c^2\tau^2}$ and $a$ is a microscopic cutoff length.
+
+In the Ising chain, $x_\varepsilon=1$ gives a logarithmic divergence, in agreement with Eq.~\eqref{eq:A5}. In the Potts chain, $x_\varepsilon=4/5$ gives the power-law divergence $\chi_{\mathrm P}(q;1)\propto |q|^{-2/5}$. Taking the reciprocal of $\chi(q;1)$ yields the critical stiffnesses in Eq.~\eqref{eq:critical} of the main text.
+
+Near criticality, the relative LDA density error depends on the size of the stiffness correction $\Delta K$ compared with the uniform stiffness $K(0;r)$. To compare the two models, we approach the critical point from either side of the transition at a fixed nonzero value of $q\xi$.
+
+For the Ising chain, let $m=|g-1|$. Since $\xi\propto m^{-1}$~\prbcite{pfeuty1970}, we can write $q=ms$ and hold $s$ fixed. In Eq.~\eqref{eq:A5}, the region $m,|q|\ll |k|\ll1$ contributes the same leading term to $\chi_{\mathrm I}(0;g)$ and $\chi_{\mathrm I}(ms;g)$, namely $\pi^{-1}\log(1/m)$. The logarithmic divergences cancel in the difference, and contributions from momenta far from the gapless point vanish as $q\to0$.
+
+To evaluate the remaining difference, we use the low-energy approximation $D_k\simeq\sqrt{k^2+m^2}$ and introduce an imaginary frequency $\omega$. We can then write the low-energy contribution to Eq.~\eqref{eq:A5} as
+\begin{equation}
+I(q)=2\int\frac{d\omega\,dk}{(2\pi)^2}
+\frac{\omega^2+k(k+q)-m^2}
+{(\omega^2+k^2+m^2)
+[\omega^2+(k+q)^2+m^2]}.
+\label{eq:B2}
+\end{equation}
+
+We denote the two factors in the denominator by $U,V$ and combine them using the Feynman parameter identity
+\begin{equation*}
+\frac{1}{UV}=\int_0^1dx\,[xU+(1-x)V]^{-2}.
+\end{equation*}
+
+A shift of the integration variable brings the mass term in the denominator to the form $m^2+x(1-x)q^2$. We evaluate $I(0)-I(q)$ using the same ultraviolet cutoff for both integrals and then remove the cutoff to obtain
+\begin{equation*}
+\chi_{\mathrm I}(0;g)-\chi_{\mathrm I}(ms;g)
+\longrightarrow
+\frac{1}{2\pi}\int_0^1dx\,
+\log[1+x(1-x)s^2].
+\end{equation*}
+
+Since $K=1/\chi$, dividing the difference on the left by $\chi_{\mathrm I}(0;g)\chi_{\mathrm I}(ms;g)$ gives the stiffness correction. Using the logarithmically divergent term common to both response functions, we obtain
+\begin{equation}
+\log^2(1/m)\,\Delta K_{\mathrm I}(ms;r)
+\longrightarrow
+\frac{\pi}{2}\int_0^1 dx\,
+\log[1+x(1-x)s^2].
+\label{eq:crossover}
+\end{equation}
+
+Thus, at fixed $q\xi$, the uniform stiffness of the Ising chain is of order $1/\log(1/m)$, whereas the stiffness correction is only of order $1/\log^2(1/m)$.
+
+For the Potts chain, the correlation length obeys $\xi\propto |g-1|^{-5/6}$~\prbcite{lencses_excited_2014}. At $q=0$, the correlation length cuts off the radial integral associated with Eq.~\eqref{eq:correlator}, giving
+\begin{equation*}
+\chi_{\mathrm P}(0;g)
+\propto\int_a^\xi du\,u^{-3/5}
+\propto\xi^{2/5}.
+\end{equation*}
+
+Measuring spatial coordinates in units of $\xi$ makes the Fourier factor depend on the wave vector through the dimensionless variable $q\xi$. Single-parameter scaling then gives
+\begin{equation}
+K_{\mathrm P}(q;r)
+\simeq K_{\mathrm P}(0;r)\mathcal K_\pm(q\xi),
+\qquad
+K_{\mathrm P}(0;r)\propto\xi^{-2/5},
+\label{eq:pottscross}
+\end{equation}
+where $\mathcal K_\pm(0)=1$ and the two signs distinguish the two sides of the transition.
+
+Equations~\eqref{eq:crossover} and \eqref{eq:pottscross} show that the stiffness correction vanishes faster than the uniform stiffness in the Ising chain. In the Potts chain, the two quantities scale in the same way. Substituting these results into the relative LDA density error $\epsilon_{\mathrm{LDA}}=|\Delta K|/K(0;r)$ gives Eqs.~\eqref{eq:lda-ising-error} and \eqref{eq:lda-potts-error} of the main text.
+
+\subsection{Variational solution of the NRC functional}\label{sec:c}
+
+In Eqs.~\eqref{eq:nrcising} and \eqref{eq:nrcpotts} of the main text, varying the density at a single site changes the local value $u_i=h(\rho_i)$. It also changes the reference density $r_*$ and hence the nonlocal correction kernel. Both contributions enter the variation of the total energy.
+
+In both models, $h(r_*)=L^{-1}\sum_i h(\rho_i)$. For $h'(r_*)\ne0$, we have
+\begin{equation*}
+\frac{\partial r_*}{\partial\rho_i}
+=\frac{h'(\rho_i)}{Lh'(r_*)}.
+\end{equation*}
+
+Let $W(q;r_*)=\Delta K(q;r_*)/[h'(r_*)]^2$ and define
+\begin{equation}
+\begin{gathered}
+P_i=\frac1L\sum_{q\ne0}
+W(q;r_*)u_qe^{iqi},\\
+B=\frac1{2L}\sum_{q\ne0}
+\partial_{r_*}W(q;r_*)|u_q|^2.
+\end{gathered}
+\label{eq:C1}
+\end{equation}
+
+Differentiating the total energy $\mathcal E=F_{\mathrm{NRC}}-\sum_i g_i\rho_i$ and using $f'_{\mathrm{hom}}(\rho_i)=g(\rho_i)$ gives the Euler equations
+\begin{equation}
+s_i=\frac{\partial\mathcal E}{\partial\rho_i}
+=g(\rho_i)-g_i+h'(\rho_i)P_i
++\frac{h'(\rho_i)}{Lh'(r_*)}B=0.
+\label{eq:C2}
+\end{equation}
+
+For the Ising chain, $h(\rho)=\rho^2$, so the last two terms sum to $2\rho_iP_i+\rho_i B/(Lr_*)$. Evaluating $B$ requires differentiating both the numerator and the denominator of $W=\Delta K_{\mathrm I}/(4r_*^2)$. For the Potts chain, $h(\rho)=\rho$, and the last two terms sum to $P_i+B/L$.
+
+In Eq.~\eqref{eq:C1}, $B$ is a weighted sum of the squared moduli of the Fourier components at nonzero wave vectors. Near a uniform reference state, it first enters the Euler equations at second order. Holding the reference density fixed during the variation would omit this term's contribution to the second-order change in the mean density.
+
+We interpolate the data from Sec.~\ref{sec:a} to avoid recalculating the equation of state and static response function of the uniform chain at every iteration. For each ring length, we work on an interval where $r(g)$ is strictly monotonic. Using the uniform stiffness $K(0;r)=dg/dr$ as the slope at each node, we construct a piecewise cubic Hermite interpolant of $g(r)$. Integrating the interpolated $g(r)$ gives $f_{\mathrm{hom}}(r)$, with the integration constant fixed by Eq.~\eqref{eq:A1}.
+
+For each wave vector, we interpolate $\Delta K(q;r)$ with a cubic spline and differentiate the same spline to obtain the derivative with respect to the reference density.
+
+Starting from the LDA density $\rho_i^{(0)}=r(g_i)$, we minimize the total energy with L-BFGS-B subject to the density bounds. Each time we update the trial density, we recompute $r_*$, $u_q$, and $W$ before evaluating the energy gradient from Eqs.~\eqref{eq:C1} and \eqref{eq:C2}.
+
+Near the minimum, we refine the density by solving the Euler equations for all sites simultaneously. We use the maximum absolute residual $\max_i|s_i|$ to check convergence to a self-consistent solution.
+
+\subsection{Second-order density response}\label{sec:d}
+
+In the external field $g_i=g+\lambda v_i$, we expand the density as $\rho_i=r+\lambda a_i+\lambda^2 b_i+O(\lambda^3)$. In Sec.~\ref{sec:discovery} of the main text, we compare the second-order coefficients $b_i$ and $b_i^{\mathrm{NRC}}$ obtained from the spin chain and the NRC functional, respectively. We describe the two calculations in turn.
+
+For finite rings small enough for exact diagonalization, perturbation theory gives the second-order coefficient $b_i$ directly. Let $B_i=O_i-rI$ and $V=\sum_i v_iB_i$. After subtraction of a constant, the perturbation is $-\lambda V$, with $\langle0|V|0\rangle=0$.
+
+We use the operator $G$ defined in Sec.~\ref{sec:a} to compute the first- and second-order corrections to the wave function in turn. Their components orthogonal to the ground state are
+\begin{equation}
+|u\rangle=GV|0\rangle,\qquad
+|w\rangle=GV|u\rangle.
+\label{eq:D1}
+\end{equation}
+
+Evaluating the density in the normalized ground state gives
+\begin{equation}
+\begin{aligned}
+a_i&=2\operatorname{Re}\langle0|B_i|u\rangle,\\
+b_i&=\langle u|B_i|u\rangle
++2\operatorname{Re}\langle0|B_i|w\rangle.
+\end{aligned}
+\label{eq:D2}
+\end{equation}
+
+In $\langle u|B_i|u\rangle$, the term $-r\langle u|u\rangle$ arises from normalization of the ground state. To evaluate Eq.~\eqref{eq:D1}, we solve a projected equation of the form \eqref{eq:A6} twice, first with right-hand side $QV|0\rangle$ and then with $QV|u\rangle$.
+
+For longer Ising rings, we use a matrix polar decomposition to compute $b_i$ directly without constructing the many-body ground and excited states.
+
+The matrix $M_0$ has diagonal entries $g$, superdiagonal entries $-1$, and boundary entry $(M_0)_{L1}=1$. All other entries vanish. Write $D_v=\operatorname{diag}(v_i)$ and $M=M_0+\lambda D_v$, and define
+\begin{equation*}
+P=(M^{\mathsf T}M)^{1/2},
+\qquad J=MP^{-1}.
+\end{equation*}
+
+In the even-parity sector, $E_0=-\operatorname{Tr}P$. Differentiation with respect to the local field gives $\rho_i=J_{ii}$.
+
+We use the subscripts $0,1,2$ for the coefficients in the expansions of $P$ and $J$ in powers of $\lambda$. Matching coefficients of equal powers in $P^2=M^{\mathsf T}M$ and $JP=M$ gives
+\begin{equation}
+\begin{aligned}
+P_0P_1+P_1P_0
+&=M_0^{\mathsf T}D_v+D_vM_0,\\
+P_0P_2+P_2P_0
+&=D_v^2-P_1^2,\\
+J_1&=(D_v-J_0P_1)P_0^{-1},\\
+J_2&=-(J_1P_1+J_0P_2)P_0^{-1}.
+\end{aligned}
+\label{eq:D3}
+\end{equation}
+
+In the eigenbasis of $P_0$, we divide each matrix element on the right-hand sides of the first two equations by the corresponding sum $D_k+D_{k'}$. This gives $P_1$ and $P_2$ in succession. The last two equations then yield $J_1$ and $J_2$. Returning to the site basis, we obtain $a_i=(J_1)_{ii}$ and $b_i=(J_2)_{ii}$.
+
+For Potts rings with lengths ranging from $L=24$ to $128$, we compute the ground-state density $\rho_i(\lambda)$ using DMRG with periodic boundary conditions and bond dimensions of 96--192~\prbcite{white1992}.
+
+To extract the second-order coefficient $b_i$, we choose a step size $\delta=0.5L^{-6/5}$ and calculate the ground-state densities at positive and negative modulation amplitudes. We evaluate the central difference at two step sizes and extrapolate according to
+\begin{equation}
+\begin{aligned}
+b_i(\delta)
+&=\frac{\rho_i(\delta)+\rho_i(-\delta)-2\rho_i(0)}
+{2\delta^2},\\
+b_i^{\mathrm{ext}}
+&=\frac{4b_i(\delta)-b_i(2\delta)}{3}.
+\end{aligned}
+\label{eq:D4}
+\end{equation}
+
+The central difference cancels all odd-order terms in the density expansion. Extrapolation then removes the $O(\delta^2)$ truncation error. The finite bond dimension and the numerical precision of the ground-state densities still limit the accuracy of $b_i^{\mathrm{ext}}$.
+
+To obtain the NRC coefficient $b_i^{\mathrm{NRC}}$, we expand the Euler equations of Sec.~\ref{sec:c} in powers of the modulation amplitude. For the zero-mean modulations used in the main text, the Fourier components of the first-order coefficient $a_i$ satisfy $a_q=\chi(q;g)v_q$. Since the first-order density change has zero spatial mean, the reference density $r_*$ first changes at second order.
+
+At second order, the term containing $B$ in Eq.~\eqref{eq:C2} contributes equally at all sites and hence affects only the uniform component. By Eq.~\eqref{eq:slope} of the main text, the second-order coefficient in the expansion of the mean density satisfies
+\begin{equation*}
+\bar b^{\mathrm{NRC}}=\frac12\frac{d\chi_v}{dg}.
+\end{equation*}
+
+At nonzero wave vectors, $u_q$ starts at first order. Changes in the reference density therefore first affect $P_i$ at third order. To compute the nonuniform component of $b_i^{\mathrm{NRC}}$, it suffices to set $r_*=r$ and expand $g(\rho_i)$ and $h'(\rho_i)P_i$ in Eq.~\eqref{eq:C2} through second order.
+
+Write $(\mathcal Da)_q=\Delta K(q;r)a_q$ and let $[a^2]_q$ denote the Fourier component of $a_i^2$. For $q\ne0$, substituting the density map for each model gives
+\begin{equation}
+\begin{aligned}
+b_q^{\mathrm{NRC,I}}
+={}&-\frac{\chi_{\mathrm I}(q;g)}2
+\\
+&\quad\Biggl\{
+\left[\partial_r K_{\mathrm I}(0;r)
++\frac{\Delta K_{\mathrm I}(q;r)}r\right]
+[a^2]_q\\
+&\qquad{}+\frac2r[a(\mathcal D_{\mathrm I}a)]_q
+\Biggr\},\\
+b_q^{\mathrm{NRC,P}}
+={}&-\frac{\chi_{\mathrm P}(q;g)}2
+\,\partial_r K_{\mathrm P}(0;r)[a^2]_q.
+\end{aligned}
+\label{eq:D5}
+\end{equation}
+
+In the Potts chain, $h(\rho)=\rho$, so the nonuniform component of $b_i^{\mathrm{NRC}}$ arises solely from the nonlinearity of the uniform equation of state $g(r)$. In the Ising chain, $h(\rho)=\rho^2$, and the squared density introduces two additional terms involving the stiffness correction.
+
+Taking the inverse Fourier transform of Eq.~\eqref{eq:D5} allows us to compare $b_{i,\perp}^{\mathrm{NRC}}$ with $b_{i,\perp}$ site by site. We then use Eq.~\eqref{eq:c2} of the main text to calculate the error coefficient $C_2$.
+
+\end{document}

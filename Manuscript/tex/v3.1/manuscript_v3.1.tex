@@ -6,12 +6,11 @@
 \usepackage{graphicx,bm}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Quantum-critical constraints on the range of density functionals},
-  pdfauthor={},pdfsubject={Transverse densities in the Ising and three-state Potts chains}}
+  pdfauthor={Mingzheng Xu},pdfsubject={Transverse densities in the Ising and three-state Potts chains}}
 \begin{document}
 \title{Quantum-critical constraints on the range of density functionals}
-% Author names and affiliations to be supplied by the authors.
-\author{}
-\noaffiliation
+\author{Mingzheng Xu}
+\affiliation{School of Physics, Peking University, Beijing, China}
 \date{December 26, 2026}
 \begin{abstract}
 
@@ -40,6 +39,10 @@ The static response function $\chi(q)$ determines the stiffness of the uniform c
 
 We further show that the NRC functional gives the exact second-order change in the mean density of the chain. The residual second-order density error therefore comes entirely from the nonuniform component. In numerical experiments, we examine separately how the range of the functional and the higher-order terms in the density expansion affect prediction accuracy. We also study how the error near criticality varies with the field modulation and system size.
 
+% Balance the introduction and start Section II on a new page.
+\onecolumngrid
+\clearpage
+\twocolumngrid
 \section{Theoretical framework}
 
 \subsection{Spin models and static response}\label{sec:theory}
@@ -487,13 +490,13 @@ The individual field configurations reveal different limitations of NRC in the t
 
 For the Potts chain, the overall median error falls from $13.31\%$ to $0.228\%$. NRC outperforms the LDA in all 225 configurations and gives the smallest error in 195 of them. In the remaining 30 configurations, all at $g=0.60$, R2 gives the smallest error. This agrees with the observation in the preceding section. At this background field, the weak-field error on the 16-site Potts ring was only $0.0186\%$ even after directly truncating the couplings beyond four lattice spacings.
 
-NRC reduces the median relative error more in the Potts chain. This is qualitatively consistent with the analysis in Sec.~\ref{sec:range}. In the critical crossover regime, the stiffness correction in the Potts chain is of the same order as the uniform stiffness. In the Ising chain, an additional logarithmic factor suppresses the correction relative to the uniform stiffness, so the improvement from NRC is less pronounced.
-
 \begin{figure*}[tbp]
 \centering
 \includegraphics[width=\textwidth,trim=0 136bp 0 0,clip]{figures/critical.pdf}
 \caption{\label{fig:critical}Static response and second-order coefficients as functions of the background field under the two-mode modulation of Eq.~\eqref{eq:mixed}. (a), (b) Static response $\chi_v$. (c), (d) Root-mean-square values of the second-order coefficient $b_i$ (denoted by $R_2$) and its nonuniform component $b_{i,\perp}$ (denoted by $R_{2,\perp}$), together with the second-order coefficient $C_2$ of the absolute NRC density error. Each curve in the lower panels is normalized by its own value at $g_c=1$. Dashed lines mark $g_c$ and a ratio of 1.}
 \end{figure*}
+
+NRC reduces the median relative error more in the Potts chain. This is qualitatively consistent with the analysis in Sec.~\ref{sec:range}. In the critical crossover regime, the stiffness correction in the Potts chain is of the same order as the uniform stiffness. In the Ising chain, an additional logarithmic factor suppresses the correction relative to the uniform stiffness, so the improvement from NRC is less pronounced.
 
 \subsection{Critical suppression and finite-size scaling}\label{sec:discovery}
 
@@ -554,6 +557,12 @@ NRC reproduces $\chi_v(g)$ exactly throughout the range of uniform fields consid
 
 The static response function of the uniform chain provides a basis for constructing nonlocal density functionals and for identifying when approximate functionals fail near criticality and where their errors originate. Future work could examine how quantum criticality constrains higher-order changes in the density and whether these constraints can help reduce the residual density error while preserving the exact linear response.
 
+% Finish the conclusions before the dedicated bibliography page.
+\onecolumngrid
+\clearpage
+\twocolumngrid
+\renewcommand{\bibpreamble}{\interlinepenalty=10000\relax}
+\setlength{\bibsep}{3pt}
 \bibliography{references}
 
 \onecolumngrid
