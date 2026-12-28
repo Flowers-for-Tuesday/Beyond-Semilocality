@@ -89,4 +89,4 @@ K_{ij}^{\mathrm{P}}(r_c)\sim-\frac{C_{\mathrm{P}}}{\ell^{7/5}}
 \tag{25}
 $$
 
-where $C_{\mathrm{P}}>0$. At criticality, the long-range couplings in both models decay slowly with distance. The coupling between any two distant sites is weak, yet many such couplings can make a large combined contribution to the stiffness. In the numerical experiments below, we progressively shorten the range of the functional at fixed uniform stiffness to examine how long-range couplings affect the accuracy of density predictions.
+where $C_{\mathrm{P}}>0$. At criticality, the long-range couplings in both models decay slowly with distance. The coupling between any two distant sites is weak, yet many such couplings can make a large combined contribution to the stiffness. In the numerical experiments below, we progressively reduce the range of the functional at fixed uniform stiffness to examine how long-range couplings affect the accuracy of density predictions.

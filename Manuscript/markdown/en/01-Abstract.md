@@ -2,7 +2,7 @@
 bibliography: ../../tex/v2.0/references.bib
 ---
 
-# Quantum-critical constraints on the range of density functionals
+# Quantum-critical constraints on the spatial nonlocality of density functionals
 
 ## Abstract
 

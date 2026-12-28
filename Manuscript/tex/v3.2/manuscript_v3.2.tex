@@ -11,10 +11,10 @@
 \DeclareRobustCommand{\prbcite}[1]{{\small\color{refblue}\cite{#1}}}
 % Include the parentheses in the clickable equation number.
 \renewcommand{\eqref}[1]{\hyperref[#1]{\textup{(\ref*{#1})}}}
-\hypersetup{pdftitle={Quantum-critical constraints on the range of density functionals},
+\hypersetup{pdftitle={Quantum-critical constraints on the spatial nonlocality of density functionals},
   pdfauthor={Mingzheng Xu},pdfsubject={Transverse densities in the Ising and three-state Potts chains}}
 \begin{document}
-\title{Quantum-critical constraints on the range of density functionals}
+\title{Quantum-critical constraints on the spatial nonlocality of density functionals}
 \author{Mingzheng Xu}
 \affiliation{School of Physics, Peking University, Beijing, China}
 \date{December 27, 2026}
@@ -30,9 +30,9 @@ The exact density functional of a quantum spin chain may require long-range coup
 
 Density functional theory (DFT) expresses the ground-state energy of an interacting electron system as a functional of the electron density~\prbcite{hohenberg1964,kohn_self-consistent_1965}. Approximations to the exchange-correlation energy, such as the local density approximation (LDA) and the generalized gradient approximation (GGA), have made DFT widely applicable to first-principles calculations~\prbcite{perdew_generalized_1996}. The LDA depends only on the local density, whereas the GGA also accounts for its spatial gradient. These local and semilocal approximations have limitations. In periodic insulators, for example, the exact exchange-correlation kernel diverges in the long-wavelength limit, a behavior that standard local and semilocal approximations cannot reproduce~\prbcite{ghosez_long-wavelength_1997}. Improving these approximations requires understanding when the exact functional needs nonlocal information about the density.
 
-Many-body lattice models provide a convenient setting for studying this question. Exact solutions of uniform lattice models have been used to construct and test local density functionals for strongly correlated systems~\prbcite{schonhammer_density-functional_1995,lima_density_2003}. DFT has also been extended to quantum spin systems, where the external field and the spin expectation value conjugate to it play the roles of the external potential and the generalized density, respectively~\prbcite{libero_spin-distribution_2003,wu_linking_2006,alcaraz_density_2007}. On a lattice, the distance between the sites coupled by a functional provides a measure of its range. Recent work on machine-learned density functionals has introduced approximations with adjustable range to study how nonlocal density information affects predictive accuracy~\prbcite{lubasch_systematic_2016,nelson_machine-learning_2021,cronin_machine_2025}.
+Many-body lattice models provide a convenient setting for studying this question. Exact solutions of uniform lattice models have been used to construct and test local density functionals for strongly correlated systems~\prbcite{schonhammer_density-functional_1995,lima_density_2003}. DFT has also been extended to quantum spin systems, where the external field and the spin expectation value conjugate to it play the roles of the external potential and the generalized density, respectively~\prbcite{libero_spin-distribution_2003,wu_linking_2006,alcaraz_density_2007}. On a lattice, we can quantify the spatial nonlocality of a functional by the distance between the sites it couples. Recent work on machine-learned density functionals has introduced approximations with an adjustable range to study how nonlocal density information affects predictive accuracy~\prbcite{lubasch_systematic_2016,nelson_machine-learning_2021,cronin_machine_2025}.
 
-The effect of quantum criticality on the range of a functional is of particular interest. In the transverse-field Ising chain, a nearest-neighbor GGA substantially improves on the LDA, yet the error distributions of both approximations remain closely tied to the critical behavior of the system~\prbcite{mao_testing_2021}. Studies of nonlocal functionals based on deep learning have also found that near criticality, prediction accuracy is particularly sensitive to the system size used for training~\prbcite{costa_deep_2023}. As the system approaches a continuous quantum phase transition, the correlation length grows. Even a field that varies little between adjacent sites can then change appreciably over one correlation length~\prbcite{sondhi_continuous_1997}. We therefore investigate how quantum criticality constrains the range of a density functional.
+Of particular interest is how the spatial range required for accurate density predictions changes near a quantum critical point. In the transverse-field Ising chain, a nearest-neighbor GGA substantially improves on the LDA, yet the error distributions of both approximations remain closely tied to the critical behavior of the system~\prbcite{mao_testing_2021}. Studies of nonlocal functionals based on deep learning have also found that near criticality, prediction accuracy is particularly sensitive to the system size used for training~\prbcite{costa_deep_2023}. As the system approaches a continuous quantum phase transition, the correlation length grows. Even a field that varies little between adjacent sites can then change appreciably over one correlation length~\prbcite{sondhi_continuous_1997}. We therefore investigate how quantum criticality constrains the spatial nonlocality of density functionals.
 
 Static response theory offers a direct way to analyze the spatial structure of density functionals and improve approximate functionals. In orbital-free DFT, the static response of the uniform electron gas has been widely used to constrain the construction of nonlocal kinetic energy functionals~\prbcite{wang1992,wang_orbital-free_1999,mi_nonlocal_2018}. Calculations for inhomogeneous systems also show that imposing this constraint helps predict the density response accurately~\prbcite{moldabekov_imposing_2023}. These results motivate us to use the static response of a uniform system to identify the limitations of finite-range functionals and construct a nonlocal correction.
 
@@ -170,9 +170,9 @@ K_{\mathrm{P}}(q;r_c)&\sim A_{\mathrm{P}}|q|^{2/5},
 \end{equation}
 where $r_c$ is the critical density of the respective model, $\Lambda$ is a microscopic wave-vector scale, and $A_{\mathrm{P}}>0$. The two critical stiffnesses approach zero in different ways, but both decay more slowly than $q^2$. This explains the discrepancy in Fig.~\ref{fig:stiffness}. Although the nearest-neighbor GGA gives the correct uniform stiffness at criticality, its long-wavelength stiffness is proportional to $q^2$. It therefore underestimates the energy cost of long-wavelength density fluctuations.
 
-If we progressively extend the range of the functional, can we reproduce the exact stiffness at some finite range?
+Can we reproduce the exact stiffness by extending the range of the functional while keeping it finite?
 
-We define the range of a functional as the largest site separation for which $K_{ij}$ can be nonzero at uniform density. We denote this separation by $R$. This definition also applies to functionals containing products of densities at multiple sites.
+We define the spatial range of a functional as the largest separation between sites for which $K_{ij}$ can be nonzero at uniform density. We denote this separation by $R$. This definition also applies to functionals containing products of densities at multiple sites.
 After Fourier transformation, the coupling between two sites separated by $\ell$ contributes a term proportional to $\cos(\ell q)$ to the stiffness.
 Adding the $R=0$ contribution, $K(0;r)$, we find that any translationally invariant functional of range $R$ satisfies
 \begin{equation}
@@ -294,7 +294,7 @@ K_{ij}^{\mathrm{I}}(r_c)\sim-\frac{\pi}{2\ell\log^2\ell},
 K_{ij}^{\mathrm{P}}(r_c)\sim-\frac{C_{\mathrm{P}}}{\ell^{7/5}},
 \label{eq:tails}
 \end{equation}
-where $C_{\mathrm{P}}>0$. At criticality, the long-range couplings in both models decay slowly with distance. The coupling between any two distant sites is weak, yet many such couplings can make a large combined contribution to the stiffness. In the numerical experiments below, we progressively shorten the range of the functional at fixed uniform stiffness to examine how long-range couplings affect the accuracy of density predictions.
+where $C_{\mathrm{P}}>0$. At criticality, the long-range couplings in both models decay slowly with distance. The coupling between any two distant sites is weak, yet many such couplings can make a large combined contribution to the stiffness. In the numerical experiments below, we progressively reduce the range of the functional at fixed uniform stiffness to examine how long-range couplings affect the accuracy of density predictions.
 
 \subsection{Second-order response and residual error}\label{sec:secondorder}
 
@@ -426,7 +426,7 @@ All 24 results agree with Eq.~\eqref{eq:error}. The local and short-range functi
 
 \subsection{Role of long-range couplings near criticality}\label{sec:spatial}
 
-To isolate the effect of long-range couplings on density predictions, we start from the full NRC functional and progressively shorten its range while keeping the uniform stiffness fixed. From Eq.~\eqref{eq:realspace} we obtain the real-space stiffness matrix $K_{ij}(r)$. The shortest distance between two sites on the ring is $d_\ell=\min(\ell,L-\ell)$, where $\ell$ is the difference between their site indices.
+To isolate the effect of long-range couplings on density predictions, we start from the full NRC functional and progressively reduce its range while keeping the uniform stiffness fixed. From Eq.~\eqref{eq:realspace} we obtain the real-space stiffness matrix $K_{ij}(r)$. The shortest distance between two sites on the ring is $d_\ell=\min(\ell,L-\ell)$, where $\ell$ is the difference between their site indices.
 
 Following the definition of range in Sec.~\ref{sec:range}, we retain only off-diagonal elements with $0<d_\ell\le R$. By Eq.~\eqref{eq:range}, the truncated stiffness correction can be written as
 \begin{equation}
@@ -446,9 +446,9 @@ To separate the effects of long-range couplings and higher-order terms on the ac
 \end{equation}
 where $r=r(g)$. Equation~\eqref{eq:quad} and full NRC give the same first-order density change. Their predictions differ through terms of second and higher order in the density expansion.
 
-We fix the amplitude of the two-mode modulation in Eq.~\eqref{eq:mixed} at $\lambda=5\times10^{-4}$ and use background fields $g=0.60,0.92,1,1.08,1.40$. We truncate the range at $R=1,2,4,8$ for the Ising chain and $R=1,3,4$ for the Potts chain.
+We fix the amplitude of the two-mode modulation in Eq.~\eqref{eq:mixed} at $\lambda=5\times10^{-4}$ and use background fields $g=0.60,0.92,1,1.08,1.40$. We limit the range to $R=1,2,4,8$ for the Ising chain and $R=1,3,4$ for the Potts chain.
 
-Figure~\ref{fig:accuracy}(c) shows the prediction errors for the 256-site Ising ring at different background fields. At $g=0.60$, retaining only couplings within eight lattice spacings reduces the relative error to $0.000040\%$. At the critical field $g=1$, however, extending the range from $R=4$ to $R=8$ reduces the relative error only from $37.24\%$ to $35.35\%$. We observe similar behavior on the 16-site Potts ring [Fig.~\ref{fig:accuracy}(d)]. This contrast agrees with the analysis in Sec.~\ref{sec:range}. Away from criticality, finite-range couplings can approximate the long-wavelength stiffness well. At criticality, extending the coupling range by a few lattice spacings still fails to capture the wave-vector dependence of the stiffness accurately.
+Figure~\ref{fig:accuracy}(c) shows the prediction errors for the 256-site Ising ring at different background fields. At $g=0.60$, retaining only couplings within eight lattice spacings reduces the relative error to $0.000040\%$. At the critical field $g=1$, however, increasing the range from $R=4$ to $R=8$ reduces the relative error only from $37.24\%$ to $35.35\%$. We observe similar behavior on the 16-site Potts ring [Fig.~\ref{fig:accuracy}(d)]. This contrast agrees with the analysis in Sec.~\ref{sec:range}. Away from criticality, finite-range couplings can approximate the long-wavelength stiffness well. At criticality, extending the coupling range by a few lattice spacings still fails to capture the wave-vector dependence of the stiffness accurately.
 
 How much does restoring all long-range couplings in NRC improve accuracy at criticality? Retaining all couplings and computing the density to first order using Eq.~\eqref{eq:quad} reduces the relative errors at $g=1$ to $0.0302\%$ for the Ising chain and $0.0354\%$ for the Potts chain. These errors are about three orders of magnitude smaller than those for the finite-range truncations. Solving the full NRC functional self-consistently further reduces the errors to $0.0149\%$ and $0.00794\%$, respectively.
 
@@ -546,7 +546,7 @@ Potts DMRG & $C_2$ & 32--128 & 1.254 & 1.249 & 1.251\\
 
 \section{Conclusions}
 
-We examined how quantum criticality constrains the range of density functionals in the transverse-field Ising chain and the three-state quantum Potts chain. We used the static response function of the uniform chain to construct a nonlocal response correction (NRC) functional.
+We examined how quantum criticality constrains the spatial nonlocality of density functionals in the transverse-field Ising chain and the three-state quantum Potts chain. We used the static response function of the uniform chain to construct a nonlocal response correction (NRC) functional.
 
 Although exchange interactions in both models are confined to nearest neighbors, both exact density functionals require long-range couplings at criticality. Our analysis explains why functionals of fixed finite range fail at the critical point in both models. Their stiffness is analytic and cannot reproduce the nonanalytic behavior of the exact critical stiffness. To restore the missing nonlocal density information, we introduced the stiffness correction $\Delta K(q;r)=K(q;r)-K(0;r)$. NRC preserves the exact uniform equation of state and restores the exact stiffness at every wave vector. In all 24 weak-field numerical experiments, NRC eliminated the first-order error in the predicted density.
 

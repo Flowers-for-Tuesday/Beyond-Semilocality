@@ -4,7 +4,7 @@ bibliography: ../../tex/v2.0/references.bib
 
 # IV. CONCLUSIONS
 
-We examined how quantum criticality constrains the range of density functionals in the transverse-field Ising chain and the three-state quantum Potts chain. We used the static response function of the uniform chain to construct a nonlocal response correction (NRC) functional.
+We examined how quantum criticality constrains the spatial nonlocality of density functionals in the transverse-field Ising chain and the three-state quantum Potts chain. We used the static response function of the uniform chain to construct a nonlocal response correction (NRC) functional.
 
 Although exchange interactions in both models are confined to nearest neighbors, both exact density functionals require long-range couplings at criticality. Our analysis explains why functionals of fixed finite range fail at the critical point in both models. Their stiffness is analytic and cannot reproduce the nonanalytic behavior of the exact critical stiffness. To restore the missing nonlocal density information, we introduced the stiffness correction $\Delta K(q;r)=K(q;r)-K(0;r)$. NRC preserves the exact uniform equation of state and restores the exact stiffness at every wave vector. In all 24 weak-field numerical experiments, NRC eliminated the first-order error in the predicted density.
 

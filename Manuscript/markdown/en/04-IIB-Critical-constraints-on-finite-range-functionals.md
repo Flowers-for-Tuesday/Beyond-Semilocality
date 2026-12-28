@@ -54,9 +54,9 @@ $$
 
 where $r_c$ is the critical density of the respective model, $\Lambda$ is a microscopic wave-vector scale, and $A_{\mathrm{P}}>0$. The two critical stiffnesses approach zero in different ways, but both decay more slowly than $q^2$. This explains the discrepancy in Fig. [1](#fig-stiffness). Although the nearest-neighbor GGA gives the correct uniform stiffness at criticality, its long-wavelength stiffness is proportional to $q^2$. It therefore underestimates the energy cost of long-wavelength density fluctuations.
 
-If we progressively extend the range of the functional, can we reproduce the exact stiffness at some finite range?
+Can we reproduce the exact stiffness by extending the range of the functional while keeping it finite?
 
-We define the range of a functional as the largest site separation for which $K_{ij}$ can be nonzero at uniform density. We denote this separation by $R$. This definition also applies to functionals containing products of densities at multiple sites.
+We define the spatial range of a functional as the largest separation between sites for which $K_{ij}$ can be nonzero at uniform density. We denote this separation by $R$. This definition also applies to functionals containing products of densities at multiple sites.
 After Fourier transformation, the coupling between two sites separated by $\ell$ contributes a term proportional to $\cos(\ell q)$ to the stiffness.
 Adding the $R=0$ contribution, $K(0;r)$, we find that any translationally invariant functional of range $R$ satisfies
 
