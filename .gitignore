@@ -1,0 +1,19 @@
+# Local reports
+/Report/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# LaTeX build files
+/Manuscript/tex/**/build/
+/Manuscript/tex/**/*.aux
+/Manuscript/tex/**/*.bbl
+/Manuscript/tex/**/*.blg
+/Manuscript/tex/**/*.fdb_latexmk
+/Manuscript/tex/**/*.fls
+/Manuscript/tex/**/*.log
+/Manuscript/tex/**/*.out
+/Manuscript/tex/**/*.synctex.gz
+/Manuscript/tex/**/*.toc
+/Manuscript/tex/**/manuscript*Notes.bib
